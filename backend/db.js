@@ -387,6 +387,10 @@ async function connectDB(mongoUri) {
     console.log("[DB] Real MongoDB connected successfully at:", mongoUri);
     return true;
   } catch (err) {
+    if (process.env.NODE_ENV === "production") {
+      console.error(`[DB FATAL] MongoDB connection failed in production: ${err.message}`);
+      throw new Error(`[DB FATAL] MongoDB connection failed: ${err.message}. Refusing to fall back to ephemeral local storage in production mode.`);
+    }
     setMongoActive(false);
     console.log("[DB] Notice: MongoDB not reachable locally (" + err.message + ").");
     console.log("[DB] Automatically running in resilient local JSON storage mode (" + DB_FILE + ").");

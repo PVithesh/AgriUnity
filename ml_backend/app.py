@@ -1,4 +1,4 @@
-﻿"""
+"""
 AgriUnity-Antigravity -- Flask Prediction Service (Port 5001)
 Loads the pre-trained Random Forest model and serves predictions.
 Train first: python train_model.py
@@ -47,6 +47,7 @@ def encode_value(col, val):
 
 
 @app.route("/health", methods=["GET"])
+@app.route("/healthz", methods=["GET"])
 def health():
     return jsonify({"status": "ok", "model_ready": MODEL_READY})
 
@@ -106,4 +107,5 @@ def known_values():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=False)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port, debug=False)

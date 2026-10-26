@@ -363,12 +363,16 @@ document.addEventListener("DOMContentLoaded", () => {
             body: JSON.stringify({ cropType, state, season, harvestMonth: parseInt(harvestMonth), quantityKg: parseFloat(quantityKg) })
           });
         } catch (apiErr) {
-          const resp = await fetch("http://localhost:5001/predict", {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ crop: cropType, state, season, month: parseInt(harvestMonth), quantity_kg: parseFloat(quantityKg) })
-          });
-          result = await resp.json();
-          if (!resp.ok) throw new Error(result.error || "ML service error");
+          if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
+            const resp = await fetch("http://localhost:5001/predict", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ crop: cropType, state, season, month: parseInt(harvestMonth), quantity_kg: parseFloat(quantityKg) })
+            });
+            result = await resp.json();
+            if (!resp.ok) throw new Error(result.error || "ML service error");
+          } else {
+            throw apiErr;
+          }
         }
       }
 

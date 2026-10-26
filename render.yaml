@@ -1,0 +1,40 @@
+# =============================================================
+# AgriUnity — Render Blueprint Specification
+# Deploys both services: Python ML Service & Node.js Web Backend
+# =============================================================
+
+services:
+  # 1. Python Flask Machine Learning Microservice
+  - type: web
+    name: agriunity-ml
+    runtime: python
+    rootDir: ml_backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  # 2. Node.js Express REST API & Frontend SPA
+  - type: web
+    name: agriunity-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # Set in Render Dashboard with your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true # Render automatically generates a secure 256-bit secret key
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ML_SERVICE_URL
+        fromService:
+          name: agriunity-ml
+          type: web
+          property: host
