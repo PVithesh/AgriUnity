@@ -1,0 +1,58 @@
+# =============================================================
+# AgriUnity — Git Ignore Rules
+# Protects secrets, private data, dependencies, and caches.
+# =============================================================
+
+# Environment variables & secrets
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Local database runtime data (contains test user accounts & phone numbers)
+backend/data/*.json
+!backend/data/.gitkeep
+
+# Node.js dependencies
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python virtual environments & bytecode caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+
+# Application logs
+*.log
+
+# Staging & packaged distribution archives
+package_staging/
+staging/
+test_extracted/
+*.zip
+
+# Operating System & IDE artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Preserve Model Assets and Data
+!ml_backend/data/mandi_prices.csv
+!ml_backend/models/known_values.json
+!ml_backend/models/metrics.json
+!ml_backend/models/encoders.pkl
+!ml_backend/models/rf_model.pkl

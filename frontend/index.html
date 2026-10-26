@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriUnity — AI-Driven Market Intelligence for Farmers</title>
+  <meta name="description" content="AgriUnity helps Indian farmers predict crop prices, join bulk-selling groups, and negotiate with buyers using AI — no middlemen, full transparency." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">Agri<span class="accent">Unity</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="prediction.html">Price Prediction</a>
+      <a href="grouping.html">Farmer Groups</a>
+      <a href="negotiation.html">AI Negotiation</a>
+      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn">Register</a>
+      <span class="user-badge" id="navUserBadge" hidden>
+        <span class="avatar" id="navAvatar">F</span>
+        <span id="navUserName">Farmer</span>
+      </span>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn" hidden>Dashboard</a>
+      <button class="btn btn-outline btn-sm" id="navLogoutBtn" hidden>Logout</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🇮🇳 Built for Indian Farmers · AI-Powered</div>
+      <h1>Earn What Your Crop Is Truly Worth</h1>
+      <p>AgriUnity combines machine learning price prediction, bulk-selling farmer groups, and an AI negotiation agent — so you sell smarter, not just harder.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-cta btn-lg">🌱 Register as Farmer</a>
+        <a href="prediction.html" class="btn btn-outline btn-lg" id="heroPredictionBtn">Try Price Prediction</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>3</h3><p>AI Modules</p></div>
+        <div class="stat"><h3>10+</h3><p>Crop Types</p></div>
+        <div class="stat"><h3>100%</h3><p>Transparent</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="text-align:center;padding:20px 0;">
+        <div style="font-size:80px;margin-bottom:16px;">🌾</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.2);">
+            <div style="font-size:22px;margin-bottom:4px;">📈</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.8);font-weight:600;">Price Prediction</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">ML-powered forecasts</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.2);">
+            <div style="font-size:22px;margin-bottom:4px;">👨‍🌾</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.8);font-weight:600;">Farmer Groups</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">Bulk selling power</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.2);">
+            <div style="font-size:22px;margin-bottom:4px;">🤝</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.8);font-weight:600;">AI Negotiation</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">Automated mediation</div>
+          </div>
+          <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,.2);">
+            <div style="font-size:22px;margin-bottom:4px;">📊</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.8);font-weight:600;">Market Analytics</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);">7-day price trends</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Platform Features</span>
+      <h2>Three Modules. One Mission.</h2>
+      <p>AgriUnity gives farmers data-driven tools to replace middlemen, predict market prices, and negotiate smarter deals.</p>
+    </div>
+    <div class="features-grid">
+      <a href="prediction.html" class="card" style="text-decoration:none;display:block;">
+        <div class="feature-icon">📈</div>
+        <h3>Crop Price Prediction</h3>
+        <p>A Random Forest model trained on AGMARKNET-style historical mandi data predicts modal prices for 10+ crops across Indian states and seasons.</p>
+        <div style="margin-top:16px;font-size:13px;font-weight:600;color:var(--green-600);">Try Prediction →</div>
+      </a>
+      <a href="grouping.html" class="card" style="text-decoration:none;display:block;">
+        <div class="feature-icon">👨‍🌾</div>
+        <h3>Farmer Grouping Agent</h3>
+        <p>Find registered farmers growing the same crop in the same region. Join or create bulk-selling groups to dramatically increase bargaining power.</p>
+        <div style="margin-top:16px;font-size:13px;font-weight:600;color:var(--green-600);">Find Groups →</div>
+      </a>
+      <a href="negotiation.html" class="card" style="text-decoration:none;display:block;">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Negotiation Mediator</h3>
+        <p>A rule-based AI mediator (simulated buyer responses) helps you counter low offers, enforces your minimum price, and guides deals to completion.</p>
+        <div style="margin-top:16px;font-size:13px;font-weight:600;color:var(--green-600);">Start Negotiation →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section" id="how-it-works" style="background:var(--green-50);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>From Farm to Fair Price in 4 Steps</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="width:56px;height:56px;background:var(--green-600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:white;margin:0 auto 16px;">1</div>
+        <h4>Register</h4>
+        <p style="font-size:13px;">Create your farmer account with name, phone, and location.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="width:56px;height:56px;background:var(--green-600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:white;margin:0 auto 16px;">2</div>
+        <h4>Predict Price</h4>
+        <p style="font-size:13px;">Enter your crop, state, season and quantity. Get an ML-powered price forecast.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="width:56px;height:56px;background:var(--green-600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:white;margin:0 auto 16px;">3</div>
+        <h4>Join a Group</h4>
+        <p style="font-size:13px;">Find farmers growing the same crop and combine your harvest for better deals.</p>
+      </div>
+      <div style="text-align:center;padding:24px 16px;">
+        <div style="width:56px;height:56px;background:var(--green-600);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:white;margin:0 auto 16px;">4</div>
+        <h4>Negotiate</h4>
+        <p style="font-size:13px;">Use the AI mediator to negotiate with buyers and secure fair prices automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPARISON ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why AgriUnity</span>
+      <h2>Traditional System vs. AgriUnity</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto;">
+      <div style="background:#fef2f2;border-radius:var(--radius-lg);padding:28px;border-top:4px solid #f87171;">
+        <h3 style="color:#dc2626;margin-bottom:16px;">❌ Old System</h3>
+        <ul style="display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:14px;color:var(--ink-700);">🔴 Heavy dependency on middlemen</li>
+          <li style="font-size:14px;color:var(--ink-700);">🔴 No price transparency</li>
+          <li style="font-size:14px;color:var(--ink-700);">🔴 No future price prediction</li>
+          <li style="font-size:14px;color:var(--ink-700);">🔴 High individual transport cost</li>
+          <li style="font-size:14px;color:var(--ink-700);">🔴 Manual, time-consuming negotiation</li>
+        </ul>
+      </div>
+      <div style="background:var(--green-50);border-radius:var(--radius-lg);padding:28px;border-top:4px solid var(--green-500);">
+        <h3 style="color:var(--green-700);margin-bottom:16px;">✅ AgriUnity</h3>
+        <ul style="display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:14px;color:var(--ink-700);">🟢 Direct farmer–buyer connection</li>
+          <li style="font-size:14px;color:var(--ink-700);">🟢 Full pricing transparency</li>
+          <li style="font-size:14px;color:var(--ink-700);">🟢 ML-based price forecasts</li>
+          <li style="font-size:14px;color:var(--ink-700);">🟢 Bulk selling reduces cost per kg</li>
+          <li style="font-size:14px;color:var(--ink-700);">🟢 AI mediator negotiates for you</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="section cta-section" style="background:var(--green-900);">
+  <div class="container" style="text-align:center;">
+    <h2 style="color:white;margin-bottom:16px;">Ready to Get Started?</h2>
+    <p style="color:rgba(255,255,255,.7);max-width:520px;margin:0 auto 32px;">Register your farm, predict your price, group with nearby farmers, and let the AI negotiate the best deal.</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+      <a href="register.html" class="btn btn-cta btn-lg">Register as Farmer</a>
+      <a href="login.html" class="btn btn-outline btn-lg">Login</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="margin-bottom:12px;"><span class="logo-icon">🌾</span><span class="logo-text">Agri<span class="accent">Unity</span></span></div>
+      <p>AI-driven market intelligence for Indian farmers. Predict prices, group together, negotiate smarter.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="prediction.html">Price Prediction</a></li>
+        <li><a href="grouping.html">Farmer Groups</a></li>
+        <li><a href="negotiation.html">AI Negotiation</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Team</h4>
+      <ul>
+        <li>G. Pranathi — 23321A0470</li>
+        <li>V. Vaishnavi — 23321A04C1</li>
+        <li>T. Srivani — 24325A0412</li>
+        <li>Guide: B. Sridhar</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AgriUnity — Major Project, Dept. of ECE. Built for farmers, powered by AI.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const dashBtn = document.getElementById("navDashBtn");
+  if (isLoggedIn() && dashBtn) dashBtn.hidden = false;
+});
+</script>
+</body>
+</html>

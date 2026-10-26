@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — AgriUnity</title>
+  <meta name="description" content="Create your AgriUnity farmer or buyer account to access AI price predictions, farmer groups, and negotiation tools." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🌾</span><span>Agri<span class="accent">Unity</span></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="prediction.html">Price Prediction</a>
+      <a href="grouping.html">Farmer Groups</a>
+      <a href="negotiation.html">AI Negotiation</a>
+      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn">Register</a>
+      <span class="user-badge" id="navUserBadge" hidden><span class="avatar" id="navAvatar">F</span><span id="navUserName">Farmer</span></span>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn" hidden>Dashboard</a>
+      <button class="btn btn-outline btn-sm" id="navLogoutBtn" hidden>Logout</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="background:var(--green-50);">
+  <div class="container" style="max-width:900px;">
+    <a href="index.html" class="btn-back">← Back to Home</a>
+    <div style="text-align:center;margin-bottom:32px;">
+      <span class="eyebrow">Join AgriUnity</span>
+      <h2>Create Your Account</h2>
+      <p>Register as a Farmer or Buyer to access price predictions, farmer groups, and negotiations.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start;">
+      <!-- Registration Form -->
+      <div style="background:white;border-radius:var(--radius-xl);padding:36px 32px;box-shadow:var(--shadow);">
+        <div class="alert" id="alertBox" hidden></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="name">👤 Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Ramesh Kumar" required />
+            <div class="form-error" id="nameError"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="phone">📱 Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" required />
+              <div class="form-error" id="phoneError"></div>
+            </div>
+            <div class="form-group">
+              <label for="location">📍 District / Location *</label>
+              <input type="text" id="location" name="location" placeholder="e.g. Warangal, Telangana" required />
+              <div class="form-error" id="locError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="role">👨‍🌾 Role</label>
+            <select id="role" name="role">
+              <option value="farmer" selected>Farmer</option>
+              <option value="buyer">Buyer</option>
+            </select>
+          </div>
+
+          <div style="border-top:1px solid var(--ink-100);padding-top:18px;margin-top:8px;">
+            <p style="font-size:13px;font-weight:600;color:var(--green-700);margin-bottom:14px;">🔒 Set Password</p>
+            <div class="form-group">
+              <label for="password">Password *</label>
+              <div class="password-wrap">
+                <input type="password" id="password" name="password" placeholder="Min. 6 characters" required />
+                <button type="button" class="password-toggle" id="togglePw1">👁</button>
+              </div>
+              <div class="form-error" id="pwError"></div>
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password *</label>
+              <div class="password-wrap">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required />
+                <button type="button" class="password-toggle" id="togglePw2">👁</button>
+              </div>
+              <div class="form-error" id="cpwError"></div>
+            </div>
+          </div>
+
+          <div style="background:var(--green-50);padding:14px;border-radius:var(--radius-sm);margin:16px 0;font-size:13px;color:var(--ink-700);border:1px solid var(--green-200);">
+            ℹ️ By registering, your data is stored securely. Phone numbers are used as login identifiers.
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="registerBtn">🌱 Create Account</button>
+        </form>
+        <div class="auth-footer" style="margin-top:20px;">Already have an account? <a href="login.html">Login here</a></div>
+      </div>
+
+      <!-- Benefits Sidebar -->
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <div style="background:linear-gradient(135deg,var(--green-700),var(--green-500));border-radius:var(--radius-lg);padding:28px 22px;color:white;box-shadow:var(--shadow-green);">
+          <h3 style="color:white;margin-bottom:16px;">🎯 What You Get</h3>
+          <ul style="display:flex;flex-direction:column;gap:12px;">
+            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>📈</span>AI crop price predictions</li>
+            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>👨‍🌾</span>Find & join farmer groups / bulk selling</li>
+            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>🤖</span>AI negotiation mediator</li>
+            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;"><span>📊</span>7-day market trend charts</li>
+          </ul>
+        </div>
+        <div style="background:white;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);border-left:4px solid var(--green-500);">
+          <h4 style="color:var(--green-700);margin-bottom:8px;">📋 Role Authorization</h4>
+          <p style="font-size:13px;color:var(--ink-600);line-height:1.5;">Select Farmer to manage crops and join collectives, or Buyer to procure bulk produce and place offers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:32px 0 20px;">
+  <div class="footer-bottom"><p>© 2026 AgriUnity — Major Project · G. Pranathi, V. Vaishnavi, T. Srivani</p></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  redirectIfLoggedIn();
+
+  const alertBox = document.getElementById("alertBox");
+  const regBtn   = document.getElementById("registerBtn");
+
+  // Password toggles
+  [["togglePw1","password"],["togglePw2","confirmPassword"]].forEach(([btnId, inputId]) => {
+    const btn = document.getElementById(btnId), inp = document.getElementById(inputId);
+    btn.addEventListener("click", () => {
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁" : "🙈";
+    });
+  });
+
+  document.getElementById("registerForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAlert(alertBox);
+
+    const name            = document.getElementById("name").value.trim();
+    const phone           = document.getElementById("phone").value.trim();
+    const location        = document.getElementById("location").value.trim();
+    const role            = document.getElementById("role").value;
+    const password        = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    let valid = true;
+    const setErr = (id, msg) => { document.getElementById(id).textContent = msg; if (msg) valid = false; };
+    setErr("nameError", name ? "" : "Full name is required.");
+    setErr("phoneError", /^\d{10}$/.test(phone) ? "" : "Enter a valid 10-digit phone number.");
+    setErr("locError", location ? "" : "Location / district is required.");
+    setErr("pwError", password.length >= 6 ? "" : "Password must be at least 6 characters.");
+    setErr("cpwError", password === confirmPassword ? "" : "Passwords do not match.");
+    if (!valid) return;
+
+    setLoading(regBtn, true, "Creating account...");
+    try {
+      const data = await apiFetch("/auth/register", {
+        method: "POST",
+        body: JSON.stringify({ name, phone, location, role, password, confirmPassword })
+      });
+      setAuth(data.token, data.user);
+      showAlert(alertBox, "Account created successfully! Redirecting to dashboard...", "success");
+      setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+    } catch (err) {
+      showAlert(alertBox, err.message || "Registration failed.", "error");
+      setLoading(regBtn, false, "🌱 Create Account");
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Grouping — AgriUnity</title>
+  <meta name="description" content="Find farmers growing the same crop in your region and join bulk-selling groups on AgriUnity." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🌾</span><span>Agri<span class="accent">Unity</span></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="prediction.html">Price Prediction</a>
+      <a href="grouping.html" class="active">Farmer Groups</a>
+      <a href="negotiation.html">AI Negotiation</a>
+      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn" hidden>Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn" hidden>Register</a>
+      <span class="user-badge" id="navUserBadge"><span class="avatar" id="navAvatar">F</span><span id="navUserName">Farmer</span></span>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn">Dashboard</a>
+      <button class="btn btn-outline btn-sm" id="navLogoutBtn">Logout</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="container">
+    <a href="dashboard.html" class="btn-back" onclick="if(window.history.length>1){window.history.back();return false;}">← Back</a>
+    <div class="section-head">
+      <span class="eyebrow">Bulk Selling</span>
+      <h1>Farmer Grouping Agent</h1>
+      <p>Find registered farmers growing the same crop in your area. Join existing groups or create a new one to pool your harvest for better bargaining power.</p>
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <div class="group-search-card">
+      <h3>🔍 Search Farmer Groups</h3>
+      <div class="alert" id="alertBox" hidden></div>
+      <div class="search-controls">
+        <div class="form-group" style="margin:0;">
+          <label for="searchCrop">Crop</label>
+          <select id="searchCrop">
+            <option value="">All Crops</option>
+            <option value="tomato">Tomato</option>
+            <option value="onion">Onion</option>
+            <option value="potato">Potato</option>
+            <option value="rice">Rice</option>
+            <option value="wheat">Wheat</option>
+            <option value="bajra">Bajra</option>
+            <option value="maize">Maize</option>
+            <option value="soyabean">Soyabean</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="searchLocation">Location / District</label>
+          <input type="text" id="searchLocation" placeholder="e.g. Warangal" />
+        </div>
+        <div style="align-self:end;">
+          <button class="btn btn-primary btn-block" id="searchBtn">🔍 Find Groups</button>
+        </div>
+        <div style="align-self:end;">
+          <button class="btn btn-outline btn-block" id="createGroupBtn">+ Create Group</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE GROUP MODAL (inline) -->
+    <div id="createGroupPanel" hidden style="background:white;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);margin-bottom:28px;border:2px solid var(--green-200);">
+      <h3 style="margin-bottom:20px;">🌱 Create New Group</h3>
+      <div class="alert" id="createAlertBox" hidden></div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="grpName">Group Name *</label>
+          <input type="text" id="grpName" placeholder="e.g. Warangal Tomato Farmers" />
+        </div>
+        <div class="form-group">
+          <label for="grpCrop">Crop *</label>
+          <select id="grpCrop">
+            <option value="">Select crop</option>
+            <option value="tomato">Tomato</option><option value="onion">Onion</option>
+            <option value="potato">Potato</option><option value="rice">Rice</option>
+            <option value="wheat">Wheat</option><option value="bajra">Bajra</option>
+            <option value="maize">Maize</option><option value="soyabean">Soyabean</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="grpLocation">Location *</label>
+          <input type="text" id="grpLocation" placeholder="District / Area" />
+        </div>
+        <div class="form-group">
+          <label for="grpQty">Your Quantity (kg)</label>
+          <input type="number" id="grpQty" min="1" placeholder="e.g. 2000" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="grpDesc">Description</label>
+        <textarea id="grpDesc" rows="2" placeholder="Brief description of the group's goals…"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="submitCreateBtn">Create Group</button>
+        <button class="btn btn-outline" id="cancelCreateBtn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- GROUPS LIST -->
+    <div id="groupsContainer">
+      <div class="loading-overlay" id="loadingGroups"><div class="spinner spinner-green"></div> Loading groups…</div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="es-icon">👨‍🌾</div>
+        <h3>No Groups Found</h3>
+        <p>No farmer groups match your search. Try different criteria or create a new group!</p>
+      </div>
+      <div class="groups-grid" id="groupsGrid"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:28px 0 20px;">
+  <div class="footer-bottom"><p>© 2026 AgriUnity — Major Project · Prototype: Groups are based on registered user data.</p></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+let myGroups = [];
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!requireLogin()) return;
+
+  const user = getUser();
+  if (user) {
+    document.getElementById("navUserName").textContent = user.name || "Farmer";
+    document.getElementById("navAvatar").textContent = (user.name || "F").charAt(0).toUpperCase();
+    if (user.location) document.getElementById("searchLocation").value = user.location;
+  }
+
+  document.getElementById("navLogoutBtn").addEventListener("click", async () => {
+    try { await apiFetch("/auth/logout", { method: "POST" }); } catch {}
+    clearAuth(); window.location.href = "index.html";
+  });
+
+  loadMyGroups();
+  searchGroups();
+
+  document.getElementById("searchBtn").addEventListener("click", searchGroups);
+  document.getElementById("createGroupBtn").addEventListener("click", () => {
+    const panel = document.getElementById("createGroupPanel");
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) {
+      const user = getUser();
+      if (user?.location) document.getElementById("grpLocation").value = user.location;
+    }
+  });
+  document.getElementById("cancelCreateBtn").addEventListener("click", () => {
+    document.getElementById("createGroupPanel").hidden = true;
+  });
+  document.getElementById("submitCreateBtn").addEventListener("click", createGroup);
+});
+
+async function loadMyGroups() {
+  try {
+    const data = await apiFetch("/groups/my");
+    myGroups = (data.groups || []).map(g => g._id);
+  } catch {}
+}
+
+async function searchGroups() {
+  const crop     = document.getElementById("searchCrop").value;
+  const location = document.getElementById("searchLocation").value.trim();
+  const alertBox = document.getElementById("alertBox");
+  hideAlert(alertBox);
+
+  document.getElementById("loadingGroups").hidden = false;
+  document.getElementById("groupsGrid").innerHTML = "";
+  document.getElementById("emptyState").hidden = true;
+
+  try {
+    const params = new URLSearchParams();
+    if (crop)     params.append("crop", crop);
+    if (location) params.append("location", location);
+    const data = await apiFetch("/groups?" + params.toString());
+    renderGroups(data.groups || []);
+  } catch (err) {
+    showAlert(alertBox, err.message || "Failed to load groups.", "error");
+    document.getElementById("loadingGroups").hidden = true;
+  }
+}
+
+function renderGroups(groups) {
+  document.getElementById("loadingGroups").hidden = true;
+  const grid = document.getElementById("groupsGrid");
+  grid.innerHTML = "";
+
+  if (!groups.length) { document.getElementById("emptyState").hidden = false; return; }
+
+  const user = getUser();
+  const isBuyer = (user && user.role === "buyer");
+  const createGrpBtn = document.getElementById("createGroupBtn");
+  if (isBuyer && createGrpBtn) {
+    createGrpBtn.hidden = true;
+  }
+
+  groups.forEach(g => {
+    const isMember = myGroups.includes(g._id);
+    const pct = Math.round((g.members.length / (g.maxMembers || 20)) * 100);
+    const card = document.createElement("div");
+    card.className = "group-card";
+
+    let actionsHtml = "";
+    if (isBuyer) {
+      actionsHtml = `<a href="dashboard.html" class="btn btn-primary btn-sm btn-block" style="text-align:center;">📦 Bid on Bulk Lot (${(g.totalQuantityKg || 0).toLocaleString()} kg)</a>`;
+    } else {
+      actionsHtml = `
+        ${!isMember && g.status === 'open' ? `<button class="btn btn-primary btn-sm" onclick="joinGroup('${g._id}')">Join Group</button>` : ""}
+        ${isMember ? `<button class="btn btn-danger btn-sm" onclick="leaveGroup('${g._id}')">Leave Group</button>` : ""}
+        ${isMember ? `<span style="font-size:12px;color:var(--green-600);font-weight:600;">✅ You are a member</span>` : ""}
+      `;
+    }
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div class="group-crop-badge">🌾 ${g.crop.charAt(0).toUpperCase() + g.crop.slice(1)}</div>
+        ${g.isSample ? '<span class="sample-badge">Sample Data</span>' : ''}
+        <span class="negotiation-status ${g.status === 'open' ? 'status-active' : 'status-rejected'}">${g.status}</span>
+      </div>
+      <h4 style="margin:10px 0 8px;">${g.name}</h4>
+      <div class="group-meta">
+        <div class="group-meta-row">📍 <strong>${g.location}</strong></div>
+        <div class="group-meta-row">👨‍🌾 <strong>${g.members.length}</strong> / ${g.maxMembers || 20} members</div>
+        <div class="group-meta-row">⚖️ Combined: <strong>${(g.totalQuantityKg || 0).toLocaleString()} kg</strong></div>
+      </div>
+      ${g.description ? `<p style="font-size:13px;color:var(--ink-500);margin-bottom:10px;">${g.description}</p>` : ""}
+      <div class="member-bar"><div class="member-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:var(--ink-500);margin-bottom:12px;">${pct}% capacity filled</div>
+      <div class="group-actions">
+        ${actionsHtml}
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+async function joinGroup(id) {
+  const alertBox = document.getElementById("alertBox");
+  const qty = prompt("Enter your quantity (kg) to contribute to this group:", "1000");
+  if (qty === null) return;
+  try {
+    await apiFetch(`/groups/${id}/join`, { method: "POST", body: JSON.stringify({ quantityKg: parseFloat(qty) || 0 }) });
+    myGroups.push(id);
+    showAlert(alertBox, "You have joined the group!", "success");
+    searchGroups();
+  } catch (err) {
+    showAlert(alertBox, err.message || "Failed to join group.", "error");
+  }
+}
+
+async function leaveGroup(id) {
+  if (!confirm("Are you sure you want to leave this group?")) return;
+  const alertBox = document.getElementById("alertBox");
+  try {
+    await apiFetch(`/groups/${id}/leave`, { method: "POST" });
+    myGroups = myGroups.filter(g => g !== id);
+    showAlert(alertBox, "You have left the group.", "success");
+    searchGroups();
+  } catch (err) {
+    showAlert(alertBox, err.message || "Failed to leave group.", "error");
+  }
+}
+
+async function createGroup() {
+  const alertBox  = document.getElementById("createAlertBox");
+  const btn       = document.getElementById("submitCreateBtn");
+  const name      = document.getElementById("grpName").value.trim();
+  const crop      = document.getElementById("grpCrop").value;
+  const location  = document.getElementById("grpLocation").value.trim();
+  const quantityKg= parseFloat(document.getElementById("grpQty").value) || 0;
+  const description = document.getElementById("grpDesc").value.trim();
+
+  if (!name || !crop || !location) {
+    showAlert(alertBox, "Group name, crop, and location are required.", "error");
+    return;
+  }
+
+  setLoading(btn, true, "Creating...");
+  try {
+    await apiFetch("/groups", { method: "POST", body: JSON.stringify({ name, crop, location, quantityKg, description }) });
+    document.getElementById("createGroupPanel").hidden = true;
+    loadMyGroups();
+    searchGroups();
+  } catch (err) {
+    showAlert(alertBox, err.message || "Failed to create group.", "error");
+    setLoading(btn, false, "Create Group");
+  }
+}
+</script>
+</body>
+</html>

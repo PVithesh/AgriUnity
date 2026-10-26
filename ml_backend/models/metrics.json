@@ -1,0 +1,22 @@
+{
+  "random_forest": {
+    "mae": 325.93,
+    "rmse": 462.56,
+    "r2": 0.9545,
+    "train_samples": 76128,
+    "test_samples": 19032
+  },
+  "linear_regression": {
+    "mae": 1630.5,
+    "rmse": 1994.2,
+    "r2": 0.1545
+  },
+  "features": [
+    "crop_enc",
+    "state_enc",
+    "season_enc",
+    "month"
+  ],
+  "target": "modal_price",
+  "note": "Price in Rs/quintal (100 kg). Divide by 100 for Rs/kg. Trained on sample AGMARKNET-style data."
+}

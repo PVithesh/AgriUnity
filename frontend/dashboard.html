@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AgriUnity</title>
+  <meta name="description" content="AgriUnity dashboard for Farmers and Buyers." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🌾</span><span>Agri<span class="accent">Unity</span></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="prediction.html">Price Prediction</a>
+      <a href="grouping.html">Farmer Groups</a>
+      <a href="negotiation.html">AI Negotiation</a>
+      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn" hidden>Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn" hidden>Register</a>
+      <span class="user-badge" id="navUserBadge"><span class="avatar" id="navAvatar">F</span><span id="navUserName">Loading…</span></span>
+      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn">Dashboard</a>
+      <button class="btn btn-outline btn-sm" id="navLogoutBtn">Logout</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <a href="index.html" class="btn-back">← Back to Home</a>
+    <!-- Welcome Banner -->
+    <div id="welcomeBanner" style="background:linear-gradient(135deg,var(--green-800),var(--green-600));border-radius:var(--radius-xl);padding:36px 40px;color:white;margin-bottom:36px;position:relative;overflow:hidden;box-shadow:var(--shadow-green);">
+      <div style="position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.15;" id="bannerIcon">🌾</div>
+      <div class="eyebrow" style="background:rgba(255,255,255,.2);color:white;" id="bannerEyebrow">Welcome Back</div>
+      <h2 style="color:white;margin:8px 0;" id="welcomeName">Hello, Farmer!</h2>
+      <p style="color:rgba(255,255,255,.85);max-width:650px;" id="welcomeSubtitle">Here's your AgriUnity dashboard. Use the modules below to predict prices, join groups, and negotiate deals.</p>
+      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+        <span id="userLocation" style="background:rgba(255,255,255,.15);border-radius:20px;padding:5px 14px;font-size:13px;">📍 —</span>
+        <span id="userRole" style="background:rgba(255,255,255,.15);border-radius:20px;padding:5px 14px;font-size:13px;">👨‍🌾 Farmer</span>
+      </div>
+    </div>
+
+    <!-- Farmer Feature Cards -->
+    <div class="dashboard-grid" id="farmerCards">
+      <a href="prediction.html" class="dash-card" style="text-decoration:none;display:block;">
+        <div class="card-icon">📈</div>
+        <h3>Crop Price Prediction</h3>
+        <p>Get ML-powered price forecasts for your crop. Enter details and see predicted market prices with 7-day trends.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Predict Now →</div>
+      </a>
+      <a href="grouping.html" class="dash-card" style="text-decoration:none;display:block;">
+        <div class="card-icon">👨‍🌾</div>
+        <h3>Farmer Grouping</h3>
+        <p>Find farmers growing the same crop. Join groups to sell in bulk and increase your bargaining power with buyers.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Find Groups →</div>
+      </a>
+      <a href="negotiation.html" class="dash-card" style="text-decoration:none;display:block;">
+        <div class="card-icon">🤖</div>
+        <h3>AI Negotiation</h3>
+        <p>Start a negotiation with an AI mediator that analyses market data and works toward the best deal for you.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Start Negotiation →</div>
+      </a>
+    </div>
+
+    <!-- Buyer Feature Cards -->
+    <div class="dashboard-grid" id="buyerCards" hidden>
+      <a href="#availableProduceSection" class="dash-card" style="text-decoration:none;display:block;" id="buyerBrowseCard">
+        <div class="card-icon">🛒</div>
+        <h3>Browse Available Produce</h3>
+        <p>Discover farm-fresh produce listings directly from registered local farmers. Compare expected prices and volumes.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Browse Produce →</div>
+      </a>
+      <a href="grouping.html" class="dash-card" style="text-decoration:none;display:block;">
+        <div class="card-icon">📦</div>
+        <h3>Farmer Groups / Bulk Selling</h3>
+        <p>Explore collective farmer groups with pooled harvest volumes. Sourcing in bulk gives you better volume access.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">View Collectives →</div>
+      </a>
+      <a href="negotiation.html" class="dash-card" style="text-decoration:none;display:block;">
+        <div class="card-icon">🤖</div>
+        <h3>AI Negotiation</h3>
+        <p>Place offers and negotiate deals directly with farmers through the AI mediator with fair transparent pricing.</p>
+        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Open Negotiations →</div>
+      </a>
+    </div>
+
+    <!-- Concise Produce Section for Buyer -->
+    <div id="availableProduceSection" hidden style="margin-top:32px;background:white;border-radius:var(--radius-lg);padding:24px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--ink-100);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3 style="font-size:19px;margin:0;">🌾 Available Farm Produce</h3>
+          <p style="font-size:13px;color:var(--ink-500);margin:2px 0 0;">Recent crop listings available for direct purchase from farmers.</p>
+        </div>
+        <span class="sample-badge">Verified Producer Listings</span>
+      </div>
+      <div id="produceListGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:16px;">
+        <p style="font-size:13px;color:var(--ink-500);">Loading available produce…</p>
+      </div>
+    </div>
+
+    <!-- Quick Platform Stats -->
+    <div style="background:white;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);margin-top:36px;">
+      <h3 style="margin-bottom:20px;">📊 Platform Stats</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
+          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">10+</div>
+          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Crop Types</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
+          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">28+</div>
+          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Indian States</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
+          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">RF</div>
+          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Random Forest Model</div>
+        </div>
+        <div style="text-align:center;padding:16px;background:var(--amber-100);border-radius:var(--radius);">
+          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--earth-600);">🛡️</div>
+          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Min. Price Enforced</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prototype Notice -->
+    <div style="background:white;border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow-sm);border-left:4px solid var(--green-600);margin-top:24px;">
+      <h4 style="color:var(--green-800);margin-bottom:4px;font-size:14px;">📋 Prototype Demonstration</h4>
+      <p style="font-size:13px;color:var(--ink-600);">All transactions, negotiations, and groups shown are demonstration records. Prices reflect APMC mandi model predictions in ₹/kg.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="padding:28px 0 20px;">
+  <div class="footer-bottom"><p>© 2026 AgriUnity — Major Project · G. Pranathi, V. Vaishnavi, T. Srivani · Guide: B. Sridhar</p></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!requireLogin()) return;
+
+  const user = await syncUserSession();
+  if (!user) return;
+
+  const isBuyer = (user.role === "buyer");
+
+  // Welcome banner setup
+  const welcomeName = document.getElementById("welcomeName");
+  const welcomeSubtitle = document.getElementById("welcomeSubtitle");
+  const userLocation = document.getElementById("userLocation");
+  const userRole = document.getElementById("userRole");
+  const bannerIcon = document.getElementById("bannerIcon");
+  const welcomeBanner = document.getElementById("welcomeBanner");
+
+  welcomeName.textContent = `Hello, ${user.name || (isBuyer ? "Buyer" : "Farmer")}!`;
+  if (user.location) userLocation.textContent = "📍 " + user.location;
+
+  if (isBuyer) {
+    userRole.textContent = "🏢 Buyer";
+    bannerIcon.textContent = "🏢";
+    welcomeSubtitle.textContent = "Here's your AgriUnity buyer dashboard. Use the modules below to browse produce, discover bulk farmer groups, and negotiate purchases.";
+    welcomeBanner.style.background = "linear-gradient(135deg, #1e3a8a, #2563eb)";
+    welcomeBanner.style.boxShadow = "0 8px 24px rgba(37,99,235,.25)";
+
+    document.getElementById("farmerCards").hidden = true;
+    document.getElementById("buyerCards").hidden = false;
+    document.getElementById("availableProduceSection").hidden = false;
+    loadProduceShowcase();
+  } else {
+    userRole.textContent = "👨‍🌾 Farmer";
+    bannerIcon.textContent = "🌾";
+    welcomeSubtitle.textContent = "Here's your AgriUnity dashboard. Use the modules below to predict prices, join groups, and negotiate deals.";
+    welcomeBanner.style.background = "linear-gradient(135deg,var(--green-800),var(--green-600))";
+    welcomeBanner.style.boxShadow = "var(--shadow-green)";
+
+    document.getElementById("farmerCards").hidden = false;
+    document.getElementById("buyerCards").hidden = true;
+    document.getElementById("availableProduceSection").hidden = true;
+  }
+});
+
+async function loadProduceShowcase() {
+  const container = document.getElementById("produceListGrid");
+  try {
+    const data = await apiFetch("/crops");
+    const crops = data.crops || [];
+    if (!crops.length) {
+      container.innerHTML = `<p style="font-size:13px;color:var(--ink-500);">No listed produce currently available.</p>`;
+      return;
+    }
+    container.innerHTML = crops.slice(0, 4).map(c => `
+      <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:14px;color:var(--green-800);">🌾 ${c.cropType.toUpperCase()}</strong>
+            <span style="font-size:11px;background:white;padding:2px 8px;border-radius:12px;border:1px solid var(--green-200);font-weight:600;">Available</span>
+          </div>
+          <div style="font-size:12px;color:var(--ink-500);">👨‍🌾 ${c.farmerName || "Farmer"} · 📍 ${c.market || c.state}</div>
+          <div style="font-size:12px;color:var(--ink-700);margin-top:4px;">Volume: <strong>${(c.quantityKg || 0).toLocaleString()} kg</strong></div>
+          <div style="font-size:13px;color:var(--green-700);font-weight:700;margin-top:2px;">Rate: ₹${(c.expectedPriceKg || 25).toFixed(2)}/kg</div>
+        </div>
+        <div style="margin-top:12px;">
+          <a href="negotiation.html?crop=${c.cropType}&qty=${c.quantityKg}&price=${c.expectedPriceKg || 25}" class="btn btn-primary btn-sm btn-block" style="text-align:center;padding:6px 12px;font-size:12px;">
+            🤝 Make Offer
+          </a>
+        </div>
+      </div>
+    `).join("");
+  } catch (err) {
+    container.innerHTML = `<p style="font-size:13px;color:var(--ink-500);">Produce list unavailable.</p>`;
+  }
+}
+</script>
+</body>
+</html>

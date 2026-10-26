@@ -1,0 +1,31 @@
+{
+  "crop": [
+    "bajra",
+    "chickpea",
+    "cotton",
+    "groundnut",
+    "maize",
+    "onion",
+    "potato",
+    "rice",
+    "soybean",
+    "sugarcane",
+    "tomato",
+    "wheat"
+  ],
+  "state": [
+    "bihar",
+    "gujarat",
+    "karnataka",
+    "madhya pradesh",
+    "maharashtra",
+    "punjab",
+    "rajasthan",
+    "uttar pradesh"
+  ],
+  "season": [
+    "kharif",
+    "rabi",
+    "zaid"
+  ]
+}
