@@ -2,7 +2,7 @@ const router      = require("express").Router();
 const requireAuth = require("../middleware/auth");
 const Crop        = require("../models/Crop");
 
-const ML_URL = process.env.ML_SERVICE_URL || "http://localhost:5001";
+const ML_URL = (process.env.ML_SERVICE_URL || "http://127.0.0.1:5001").replace("localhost", "127.0.0.1");
 
 // Helper: call Python ML service
 async function callML(body) {

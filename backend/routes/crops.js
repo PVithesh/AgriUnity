@@ -2,6 +2,7 @@ const router      = require("express").Router();
 const requireAuth = require("../middleware/auth");
 const { requireRole } = requireAuth;
 const Crop        = require("../models/Crop");
+const User        = require("../models/User");
 
 // GET /api/crops - Browse available produce (Public or Authenticated Buyers/Farmers)
 router.get("/", async (req, res) => {
@@ -30,7 +31,25 @@ router.get("/", async (req, res) => {
       if (!isNaN(p)) crops = crops.filter(c => (c.expectedPriceKg || 0) <= p);
     }
 
-    res.json({ crops });
+    const enriched = await Promise.all(crops.map(async (doc) => {
+      const c = doc.toObject ? doc.toObject() : { ...doc };
+      let farmerName = c.farmerName;
+      if (!farmerName && c.user) {
+        try {
+          const u = await User.findById(c.user);
+          if (u) farmerName = u.name;
+        } catch {}
+      }
+      return {
+        ...c,
+        crop: c.cropType,
+        expectedPricePerKg: c.expectedPriceKg || null,
+        location: [c.market, c.state].filter(Boolean).join(", ") || c.market || c.state || null,
+        farmerName: farmerName || null
+      };
+    }));
+
+    res.json({ crops: enriched });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -18,6 +18,7 @@ const initialData = {
       _id: "660000000000000000000001",
       name: "Ramesh Patel",
       phone: "9876543210",
+      email: "ramesh@example.com",
       location: "Telangana",
       role: "farmer",
       passwordHash: bcrypt.hashSync("password123", 10),

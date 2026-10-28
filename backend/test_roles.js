@@ -22,15 +22,18 @@ async function runTests() {
   const rand = Math.floor(1000 + Math.random() * 9000);
   const farmerPhone = `900000${rand}`;
   const buyerPhone = `910000${rand}`;
+  const farmerEmail = `farmer_${rand}@example.com`;
+  const buyerEmail = `buyer_${rand}@example.com`;
 
-  // 1. Register a new Farmer with simplified 6 fields
-  console.log("1. Testing Farmer Registration (Simplified Fields)...");
+  // 1. Register a new Farmer with required fields
+  console.log("1. Testing Farmer Registration (Required Fields)...");
   const farmerRegRes = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: `Kishore Farmer ${rand}`,
       phone: farmerPhone,
+      email: farmerEmail,
       location: "Warangal, Telangana",
       password: "password123",
       confirmPassword: "password123",
@@ -41,17 +44,19 @@ async function runTests() {
   assert(farmerRegRes.status === 201, "Farmer registration returned 201");
   assert(farmerRegData.user?.role === "farmer", "Farmer role correctly saved as 'farmer'");
   assert(farmerRegData.user?.name === `Kishore Farmer ${rand}`, "Farmer name persisted");
+  assert(farmerRegData.user?.email === farmerEmail, "Farmer email persisted");
   assert(farmerRegData.user?.location === "Warangal, Telangana", "Farmer location persisted");
   const farmerToken = farmerRegData.token;
 
-  // 2. Register a new Buyer with simplified 6 fields
-  console.log("\n2. Testing Buyer Registration (Simplified Fields)...");
+  // 2. Register a new Buyer with required fields
+  console.log("\n2. Testing Buyer Registration (Required Fields)...");
   const buyerRegRes = await fetch(`${BASE_URL}/auth/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       name: `Rajesh Buyer ${rand}`,
       phone: buyerPhone,
+      email: buyerEmail,
       location: "Hyderabad, Telangana",
       password: "password123",
       confirmPassword: "password123",
@@ -62,6 +67,7 @@ async function runTests() {
   assert(buyerRegRes.status === 201, "Buyer registration returned 201");
   assert(buyerRegData.user?.role === "buyer", "Buyer role correctly saved as 'buyer'");
   assert(buyerRegData.user?.name === `Rajesh Buyer ${rand}`, "Buyer name persisted");
+  assert(buyerRegData.user?.email === buyerEmail, "Buyer email persisted");
   assert(buyerRegData.user?.location === "Hyderabad, Telangana", "Buyer location persisted");
   const buyerToken = buyerRegData.token;
 

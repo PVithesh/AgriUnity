@@ -1,216 +1,544 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dashboard — AgriUnity</title>
-  <meta name="description" content="AgriUnity dashboard for Farmers and Buyers." />
+  <meta name="description" content="AgriUnity role-tailored dashboard for Farmers and Buyers." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="logo"><span class="logo-icon">🌾</span><span>Agri<span class="accent">Unity</span></span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html#features">Features</a>
-      <a href="index.html#how-it-works">How It Works</a>
-      <a href="prediction.html">Price Prediction</a>
-      <a href="grouping.html">Farmer Groups</a>
-      <a href="negotiation.html">AI Negotiation</a>
-      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn" hidden>Login</a>
-      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn" hidden>Register</a>
-      <span class="user-badge" id="navUserBadge"><span class="avatar" id="navAvatar">F</span><span id="navUserName">Loading…</span></span>
-      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn">Dashboard</a>
-      <button class="btn btn-outline btn-sm" id="navLogoutBtn">Logout</button>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
 
-<section class="section" style="padding-top:40px;">
-  <div class="container">
-    <a href="index.html" class="btn-back">← Back to Home</a>
-    <!-- Welcome Banner -->
-    <div id="welcomeBanner" style="background:linear-gradient(135deg,var(--green-800),var(--green-600));border-radius:var(--radius-xl);padding:36px 40px;color:white;margin-bottom:36px;position:relative;overflow:hidden;box-shadow:var(--shadow-green);">
-      <div style="position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.15;" id="bannerIcon">🌾</div>
-      <div class="eyebrow" style="background:rgba(255,255,255,.2);color:white;" id="bannerEyebrow">Welcome Back</div>
-      <h2 style="color:white;margin:8px 0;" id="welcomeName">Hello, Farmer!</h2>
-      <p style="color:rgba(255,255,255,.85);max-width:650px;" id="welcomeSubtitle">Here's your AgriUnity dashboard. Use the modules below to predict prices, join groups, and negotiate deals.</p>
-      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
-        <span id="userLocation" style="background:rgba(255,255,255,.15);border-radius:20px;padding:5px 14px;font-size:13px;">📍 —</span>
-        <span id="userRole" style="background:rgba(255,255,255,.15);border-radius:20px;padding:5px 14px;font-size:13px;">👨‍🌾 Farmer</span>
-      </div>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌾</span>
+        <span class="logo-text">Agri<span class="accent">Unity</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="prediction.html">Price Prediction</a>
+        <a href="grouping.html">Farmer Groups</a>
+        <a href="negotiation.html">AI Negotiation</a>
+        <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn" hidden>Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn" hidden>Register</a>
+        <span class="user-badge" id="navUserBadge">
+          <span class="avatar" id="navAvatar">F</span>
+          <span id="navUserName">Loading…</span>
+        </span>
+        <a href="dashboard.html" class="btn btn-primary btn-sm active" id="navDashBtn">Dashboard</a>
+        <button class="btn btn-outline btn-sm" id="navLogoutBtn">Logout</button>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <!-- Farmer Feature Cards -->
-    <div class="dashboard-grid" id="farmerCards">
-      <a href="prediction.html" class="dash-card" style="text-decoration:none;display:block;">
-        <div class="card-icon">📈</div>
-        <h3>Crop Price Prediction</h3>
-        <p>Get ML-powered price forecasts for your crop. Enter details and see predicted market prices with 7-day trends.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Predict Now →</div>
-      </a>
-      <a href="grouping.html" class="dash-card" style="text-decoration:none;display:block;">
-        <div class="card-icon">👨‍🌾</div>
-        <h3>Farmer Grouping</h3>
-        <p>Find farmers growing the same crop. Join groups to sell in bulk and increase your bargaining power with buyers.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Find Groups →</div>
-      </a>
-      <a href="negotiation.html" class="dash-card" style="text-decoration:none;display:block;">
-        <div class="card-icon">🤖</div>
-        <h3>AI Negotiation</h3>
-        <p>Start a negotiation with an AI mediator that analyses market data and works toward the best deal for you.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Start Negotiation →</div>
-      </a>
-    </div>
+  <!-- ===== DASHBOARD CONTENT ===== -->
+  <main class="section" style="padding-top: 36px;">
+    <div class="container">
+      <a href="index.html" class="btn-back">← Back to Home</a>
 
-    <!-- Buyer Feature Cards -->
-    <div class="dashboard-grid" id="buyerCards" hidden>
-      <a href="#availableProduceSection" class="dash-card" style="text-decoration:none;display:block;" id="buyerBrowseCard">
-        <div class="card-icon">🛒</div>
-        <h3>Browse Available Produce</h3>
-        <p>Discover farm-fresh produce listings directly from registered local farmers. Compare expected prices and volumes.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Browse Produce →</div>
-      </a>
-      <a href="grouping.html" class="dash-card" style="text-decoration:none;display:block;">
-        <div class="card-icon">📦</div>
-        <h3>Farmer Groups / Bulk Selling</h3>
-        <p>Explore collective farmer groups with pooled harvest volumes. Sourcing in bulk gives you better volume access.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">View Collectives →</div>
-      </a>
-      <a href="negotiation.html" class="dash-card" style="text-decoration:none;display:block;">
-        <div class="card-icon">🤖</div>
-        <h3>AI Negotiation</h3>
-        <p>Place offers and negotiate deals directly with farmers through the AI mediator with fair transparent pricing.</p>
-        <div style="margin-top:16px;" class="btn btn-primary btn-sm">Open Negotiations →</div>
-      </a>
-    </div>
-
-    <!-- Concise Produce Section for Buyer -->
-    <div id="availableProduceSection" hidden style="margin-top:32px;background:white;border-radius:var(--radius-lg);padding:24px 28px;box-shadow:var(--shadow-sm);border:1px solid var(--ink-100);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h3 style="font-size:19px;margin:0;">🌾 Available Farm Produce</h3>
-          <p style="font-size:13px;color:var(--ink-500);margin:2px 0 0;">Recent crop listings available for direct purchase from farmers.</p>
-        </div>
-        <span class="sample-badge">Verified Producer Listings</span>
-      </div>
-      <div id="produceListGrid" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:16px;">
-        <p style="font-size:13px;color:var(--ink-500);">Loading available produce…</p>
-      </div>
-    </div>
-
-    <!-- Quick Platform Stats -->
-    <div style="background:white;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow);margin-top:36px;">
-      <h3 style="margin-bottom:20px;">📊 Platform Stats</h3>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
-        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
-          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">10+</div>
-          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Crop Types</div>
-        </div>
-        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
-          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">28+</div>
-          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Indian States</div>
-        </div>
-        <div style="text-align:center;padding:16px;background:var(--green-50);border-radius:var(--radius);">
-          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--green-700);">RF</div>
-          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Random Forest Model</div>
-        </div>
-        <div style="text-align:center;padding:16px;background:var(--amber-100);border-radius:var(--radius);">
-          <div style="font-size:28px;font-family:'Poppins',sans-serif;font-weight:700;color:var(--earth-600);">🛡️</div>
-          <div style="font-size:12px;color:var(--ink-500);font-weight:600;">Min. Price Enforced</div>
+      <!-- Welcome Banner -->
+      <div id="welcomeBanner" class="dash-welcome">
+        <div style="position: absolute; right: 36px; top: 50%; transform: translateY(-50%); font-size: 76px; opacity: .14;" id="bannerIcon">🌾</div>
+        <span class="eyebrow" style="background: rgba(255, 255, 255, .2); color: white; border-color: rgba(255, 255, 255, .3);" id="bannerEyebrow">
+          Verified Workspace
+        </span>
+        <h2 id="welcomeName">Hello, Farmer!</h2>
+        <p id="welcomeSubtitle">Welcome to your AgriUnity operational command center. Forecast prices, organize bulk sales, and mediate fair agreements.</p>
+        <div style="display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap;">
+          <span id="userLocation" style="background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .25); border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 500;">
+            📍 Loading location…
+          </span>
+          <span id="userRole" style="background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .25); border-radius: 20px; padding: 4px 14px; font-size: 13px; font-weight: 500;">
+            👨‍🌾 Farmer
+          </span>
         </div>
       </div>
-    </div>
 
-    <!-- Prototype Notice -->
-    <div style="background:white;border-radius:var(--radius-lg);padding:20px 24px;box-shadow:var(--shadow-sm);border-left:4px solid var(--green-600);margin-top:24px;">
-      <h4 style="color:var(--green-800);margin-bottom:4px;font-size:14px;">📋 Prototype Demonstration</h4>
-      <p style="font-size:13px;color:var(--ink-600);">All transactions, negotiations, and groups shown are demonstration records. Prices reflect APMC mandi model predictions in ₹/kg.</p>
-    </div>
-  </div>
-</section>
+      <!-- Quick Platform Metric Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🌾</div>
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl">Supported Crop Types</div>
+        </div>
+        <div class="stat-card alt-1">
+          <div class="stat-icon">📍</div>
+          <div class="stat-num">28+</div>
+          <div class="stat-lbl">Covered Mandi States</div>
+        </div>
+        <div class="stat-card alt-2">
+          <div class="stat-icon">🤖</div>
+          <div class="stat-num">RF</div>
+          <div class="stat-lbl">Random Forest Engine</div>
+        </div>
+        <div class="stat-card alt-3">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-num">100%</div>
+          <div class="stat-lbl">Floor Price Safeguard</div>
+        </div>
+      </div>
 
-<footer class="footer" style="padding:28px 0 20px;">
-  <div class="footer-bottom"><p>© 2026 AgriUnity — Major Project · G. Pranathi, V. Vaishnavi, T. Srivani · Guide: B. Sridhar</p></div>
-</footer>
+      <!-- Farmer Feature Cards -->
+      <div class="dashboard-grid" id="farmerCards">
+        <a href="prediction.html" class="dash-card">
+          <div class="card-icon">📈</div>
+          <h3>Crop Price Prediction</h3>
+          <p>Generate machine learning price forecasts tailored to your specific crop, state, and harvest timeline with 7-day trend indicators.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">Predict Now →</div>
+        </a>
 
-<script src="script.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", async () => {
-  if (!requireLogin()) return;
+        <a href="grouping.html" class="dash-card">
+          <div class="card-icon">👨‍🌾</div>
+          <h3>Farmer Grouping Agent</h3>
+          <p>Find registered farmers in your district growing the same harvest. Form bulk lots to lower per-quintal transportation costs.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">Find Collectives →</div>
+        </a>
 
-  const user = await syncUserSession();
-  if (!user) return;
+        <a href="negotiation.html" class="dash-card">
+          <div class="card-icon">🤖</div>
+          <h3>AI Negotiation Agent</h3>
+          <p>Initiate automated negotiations with buyers via a simulated mediator that enforces your floor price and counters unfair offers.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">Start Negotiation →</div>
+        </a>
+      </div>
 
-  const isBuyer = (user.role === "buyer");
+      <!-- Buyer Feature Cards -->
+      <div class="dashboard-grid" id="buyerCards" hidden>
+        <a href="#availableProduceSection" class="dash-card" id="buyerBrowseCard">
+          <div class="card-icon">🛒</div>
+          <h3>Browse Available Produce</h3>
+          <p>Inspect available crop harvests directly from local producers with transparent volumes, locations, and asking prices.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">Browse Produce →</div>
+        </a>
 
-  // Welcome banner setup
-  const welcomeName = document.getElementById("welcomeName");
-  const welcomeSubtitle = document.getElementById("welcomeSubtitle");
-  const userLocation = document.getElementById("userLocation");
-  const userRole = document.getElementById("userRole");
-  const bannerIcon = document.getElementById("bannerIcon");
-  const welcomeBanner = document.getElementById("welcomeBanner");
+        <a href="grouping.html" class="dash-card">
+          <div class="card-icon">📦</div>
+          <h3>Bulk Farmer Collectives</h3>
+          <p>Procure pooled commodity lots from organized regional farmer groups for streamlined logistics and predictable supply.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">View Collectives →</div>
+        </a>
 
-  welcomeName.textContent = `Hello, ${user.name || (isBuyer ? "Buyer" : "Farmer")}!`;
-  if (user.location) userLocation.textContent = "📍 " + user.location;
+        <a href="negotiation.html" class="dash-card">
+          <div class="card-icon">🤖</div>
+          <h3>AI Deal Negotiation</h3>
+          <p>Submit trade offers and interact with the AI mediator to agree on mutually beneficial volume and delivery terms.</p>
+          <div style="margin-top: 18px;" class="btn btn-primary btn-sm">Open Negotiations →</div>
+        </a>
+      </div>
 
-  if (isBuyer) {
-    userRole.textContent = "🏢 Buyer";
-    bannerIcon.textContent = "🏢";
-    welcomeSubtitle.textContent = "Here's your AgriUnity buyer dashboard. Use the modules below to browse produce, discover bulk farmer groups, and negotiate purchases.";
-    welcomeBanner.style.background = "linear-gradient(135deg, #1e3a8a, #2563eb)";
-    welcomeBanner.style.boxShadow = "0 8px 24px rgba(37,99,235,.25)";
-
-    document.getElementById("farmerCards").hidden = true;
-    document.getElementById("buyerCards").hidden = false;
-    document.getElementById("availableProduceSection").hidden = false;
-    loadProduceShowcase();
-  } else {
-    userRole.textContent = "👨‍🌾 Farmer";
-    bannerIcon.textContent = "🌾";
-    welcomeSubtitle.textContent = "Here's your AgriUnity dashboard. Use the modules below to predict prices, join groups, and negotiate deals.";
-    welcomeBanner.style.background = "linear-gradient(135deg,var(--green-800),var(--green-600))";
-    welcomeBanner.style.boxShadow = "var(--shadow-green)";
-
-    document.getElementById("farmerCards").hidden = false;
-    document.getElementById("buyerCards").hidden = true;
-    document.getElementById("availableProduceSection").hidden = true;
-  }
-});
-
-async function loadProduceShowcase() {
-  const container = document.getElementById("produceListGrid");
-  try {
-    const data = await apiFetch("/crops");
-    const crops = data.crops || [];
-    if (!crops.length) {
-      container.innerHTML = `<p style="font-size:13px;color:var(--ink-500);">No listed produce currently available.</p>`;
-      return;
-    }
-    container.innerHTML = crops.slice(0, 4).map(c => `
-      <div style="background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:14px;color:var(--green-800);">🌾 ${c.cropType.toUpperCase()}</strong>
-            <span style="font-size:11px;background:white;padding:2px 8px;border-radius:12px;border:1px solid var(--green-200);font-weight:600;">Available</span>
+      <!-- Available Produce Section (for Buyers) -->
+      <div id="availableProduceSection" hidden style="margin-top: 36px; background: var(--white); border-radius: var(--radius-lg); padding: 28px 30px; box-shadow: var(--shadow); border: 1px solid var(--ink-100);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="font-size: 20px; margin: 0;">🌾 Available Farm Produce Listings</h3>
+            <p style="font-size: 13.5px; color: var(--ink-500); margin-top: 4px;">Direct harvest listings from registered producers ready for procurement.</p>
           </div>
-          <div style="font-size:12px;color:var(--ink-500);">👨‍🌾 ${c.farmerName || "Farmer"} · 📍 ${c.market || c.state}</div>
-          <div style="font-size:12px;color:var(--ink-700);margin-top:4px;">Volume: <strong>${(c.quantityKg || 0).toLocaleString()} kg</strong></div>
-          <div style="font-size:13px;color:var(--green-700);font-weight:700;margin-top:2px;">Rate: ₹${(c.expectedPriceKg || 25).toFixed(2)}/kg</div>
+          <span class="sample-badge">Marketplace Listings</span>
         </div>
-        <div style="margin-top:12px;">
-          <a href="negotiation.html?crop=${c.cropType}&qty=${c.quantityKg}&price=${c.expectedPriceKg || 25}" class="btn btn-primary btn-sm btn-block" style="text-align:center;padding:6px 12px;font-size:12px;">
-            🤝 Make Offer
-          </a>
+        <div id="produceListGrid" class="produce-grid">
+          <p style="font-size: 13.5px; color: var(--ink-500);">Loading available farm produce…</p>
         </div>
       </div>
-    `).join("");
-  } catch (err) {
-    container.innerHTML = `<p style="font-size:13px;color:var(--ink-500);">Produce list unavailable.</p>`;
-  }
-}
-</script>
+
+      <!-- Farmer Farm Profile Details & Settings Card -->
+      <div id="farmerProfileSection" style="margin-top: 36px; background: var(--white); border-radius: var(--radius-lg); padding: 28px 30px; box-shadow: var(--shadow); border: 1px solid var(--ink-100);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 22px;">🚜</span>
+              <h3 style="font-size: 20px; margin: 0; color: var(--green-900);">Farm Profile & Regional Settings</h3>
+            </div>
+            <p style="font-size: 13.5px; color: var(--ink-500); margin-top: 4px;">Review and maintain your farm location, soil profile, and crop parameters used for AI recommendations.</p>
+          </div>
+          <button id="toggleEditProfileBtn" class="btn btn-outline btn-sm" type="button">✏️ Edit Farm Details</button>
+        </div>
+
+        <div id="profileAlert" class="alert" hidden></div>
+
+        <!-- Read-only View Grid -->
+        <div id="profileViewGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; background: var(--bg-alt); padding: 20px; border-radius: var(--radius-sm); border: 1px solid var(--ink-100);">
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">Location / State</span>
+            <div id="viewLocation" style="font-size: 15px; font-weight: 600; color: var(--ink-800); margin-top: 4px;">—</div>
+          </div>
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">District & Village</span>
+            <div id="viewDistrictVillage" style="font-size: 15px; font-weight: 600; color: var(--ink-800); margin-top: 4px;">—</div>
+          </div>
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">Pincode</span>
+            <div id="viewPincode" style="font-size: 15px; font-weight: 600; color: var(--ink-800); margin-top: 4px;">—</div>
+          </div>
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">Total Farm Size</span>
+            <div id="viewFarmSize" style="font-size: 15px; font-weight: 600; color: var(--ink-800); margin-top: 4px;">—</div>
+          </div>
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">Primary Crop</span>
+            <div id="viewPrimaryCrop" style="font-size: 15px; font-weight: 600; color: var(--green-700); margin-top: 4px;">—</div>
+          </div>
+          <div>
+            <span style="font-size: 11.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--ink-500); font-weight: 600;">Soil Type</span>
+            <div id="viewSoilType" style="font-size: 15px; font-weight: 600; color: var(--earth-700); margin-top: 4px;">—</div>
+          </div>
+        </div>
+
+        <!-- Inline Edit Form (Hidden by default) -->
+        <form id="editProfileForm" hidden style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--ink-100);">
+          <h4 style="font-size: 15px; color: var(--green-800); margin-bottom: 14px;">Update Farm & Regional Details</h4>
+          
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editState">State</label>
+              <select id="editState">
+                <option value="">Select State</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Bihar">Bihar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editDistrict">District</label>
+              <input type="text" id="editDistrict" placeholder="e.g. Warangal, Guntur, Khammam" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editVillage">Village / Town</label>
+              <input type="text" id="editVillage" placeholder="e.g. Narsampet" />
+            </div>
+            <div class="form-group">
+              <label for="editPincode">Pincode</label>
+              <input type="text" id="editPincode" placeholder="e.g. 506132" maxlength="6" />
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="editFarmSize">Farm Size (acres)</label>
+              <input type="number" id="editFarmSize" placeholder="e.g. 4.5" min="0" step="0.1" />
+            </div>
+            <div class="form-group">
+              <label for="editPrimaryCrop">Primary Crop</label>
+              <select id="editPrimaryCrop">
+                <option value="">Select Primary Crop</option>
+                <option value="Rice">Rice (Paddy)</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Maize">Maize</option>
+                <option value="Soybean">Soybean</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Onion">Onion</option>
+                <option value="Potato">Potato</option>
+                <option value="Chilli">Chilli (Red)</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Turmeric">Turmeric</option>
+                <option value="Groundnut">Groundnut</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editSoilType">Soil Type</label>
+              <select id="editSoilType">
+                <option value="">Select Soil Type</option>
+                <option value="Black Soil">Black Soil (Regur)</option>
+                <option value="Red Soil">Red Soil</option>
+                <option value="Alluvial Soil">Alluvial Soil</option>
+                <option value="Clayey Loam">Clayey Loam</option>
+                <option value="Sandy Loam">Sandy Loam</option>
+                <option value="Laterite Soil">Laterite Soil</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; margin-top: 16px;">
+            <button type="submit" class="btn btn-primary btn-sm" id="saveProfileBtn">💾 Save Changes</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelEditProfileBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Prototype Notice -->
+      <div style="background: var(--white); border-radius: var(--radius-lg); padding: 20px 24px; box-shadow: var(--shadow-sm); border-left: 4px solid var(--green-600); margin-top: 28px;">
+        <h4 style="color: var(--green-800); margin-bottom: 4px; font-size: 14.5px;">📋 Operational Notice</h4>
+        <p style="font-size: 13.5px; color: var(--ink-600); line-height: 1.5;">
+          All price forecasts reflect trained Random Forest models based on historical mandi data. Simulated negotiation sessions enforce user-defined floor limits to preserve farmer pricing power.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="padding: 28px 0 20px;">
+    <div class="footer-bottom">
+      <p>© 2026 AgriUnity — Major Project · Dept. of ECE. Built for farmers, powered by AI.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let currentUser = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (!requireLogin()) return;
+
+      const user = await syncUserSession();
+      if (!user) return;
+      currentUser = user;
+
+      const isBuyer = (user.role === "buyer");
+      const displayName = isBuyer
+        ? (user.businessName || user.name || "Buyer")
+        : (user.name || "Farmer");
+
+      document.getElementById("welcomeName").textContent = `Welcome back, ${displayName}!`;
+      document.getElementById("userLocation").textContent = `📍 ${user.location || user.district || user.state || "India"}`;
+      document.getElementById("userRole").textContent = isBuyer ? "💼 Verified Buyer" : "👨‍🌾 Registered Farmer";
+
+      const farmerCards = document.getElementById("farmerCards");
+      const buyerCards  = document.getElementById("buyerCards");
+      const produceSec  = document.getElementById("availableProduceSection");
+      const profileSec  = document.getElementById("farmerProfileSection");
+
+      if (isBuyer) {
+        if (farmerCards) farmerCards.hidden = true;
+        if (buyerCards)  buyerCards.hidden  = false;
+        if (produceSec)  produceSec.hidden  = false;
+        if (profileSec)  profileSec.hidden  = true;
+        loadBuyerProduce();
+      } else {
+        if (farmerCards) farmerCards.hidden = false;
+        if (buyerCards)  buyerCards.hidden  = true;
+        if (produceSec)  produceSec.hidden  = true;
+        if (profileSec)  profileSec.hidden  = false;
+        renderFarmerProfile(user);
+        setupProfileEditing();
+      }
+    });
+
+    function renderFarmerProfile(user) {
+      document.getElementById("viewLocation").textContent = user.state || user.location || "Not specified";
+      const districtVillage = [user.village, user.district].filter(Boolean).join(", ");
+      document.getElementById("viewDistrictVillage").textContent = districtVillage || "Not specified";
+      document.getElementById("viewPincode").textContent = user.pincode || "Not specified";
+      document.getElementById("viewFarmSize").textContent = user.farmSize ? `${user.farmSize} acres` : "Not specified";
+      document.getElementById("viewPrimaryCrop").textContent = user.primaryCrop || "Not specified";
+      document.getElementById("viewSoilType").textContent = user.soilType || "Not specified";
+
+      // Prefill edit form
+      document.getElementById("editState").value = user.state || "";
+      document.getElementById("editDistrict").value = user.district || "";
+      document.getElementById("editVillage").value = user.village || "";
+      document.getElementById("editPincode").value = user.pincode || "";
+      document.getElementById("editFarmSize").value = user.farmSize || "";
+      document.getElementById("editPrimaryCrop").value = user.primaryCrop || "";
+      document.getElementById("editSoilType").value = user.soilType || "";
+    }
+
+    function setupProfileEditing() {
+      const toggleBtn = document.getElementById("toggleEditProfileBtn");
+      const cancelBtn = document.getElementById("cancelEditProfileBtn");
+      const form = document.getElementById("editProfileForm");
+      const alertBox = document.getElementById("profileAlert");
+
+      toggleBtn.onclick = () => {
+        form.hidden = !form.hidden;
+        toggleBtn.textContent = form.hidden ? "✏️ Edit Farm Details" : "✕ Close Editor";
+      };
+
+      cancelBtn.onclick = () => {
+        form.hidden = true;
+        toggleBtn.textContent = "✏️ Edit Farm Details";
+        hideAlert(alertBox);
+      };
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        hideAlert(alertBox);
+        const saveBtn = document.getElementById("saveProfileBtn");
+        setLoading(saveBtn, true, "Saving…");
+
+        const payload = {
+          state: document.getElementById("editState").value,
+          district: document.getElementById("editDistrict").value.trim(),
+          village: document.getElementById("editVillage").value.trim(),
+          pincode: document.getElementById("editPincode").value.trim(),
+          farmSize: parseFloat(document.getElementById("editFarmSize").value) || 0,
+          primaryCrop: document.getElementById("editPrimaryCrop").value,
+          soilType: document.getElementById("editSoilType").value
+        };
+
+        if (payload.district || payload.state) {
+          payload.location = payload.village && payload.district 
+            ? `${payload.village}, ${payload.district}` 
+            : (payload.district || payload.state);
+        }
+
+        try {
+          const res = await apiFetch("/auth/me", {
+            method: "PUT",
+            body: JSON.stringify(payload)
+          });
+
+          if (res.user) {
+            currentUser = res.user;
+            const token = getToken();
+            setAuth(token, res.user);
+            renderFarmerProfile(res.user);
+            document.getElementById("userLocation").textContent = `📍 ${res.user.location || res.user.district || res.user.state || "India"}`;
+            form.hidden = true;
+            toggleBtn.textContent = "✏️ Edit Farm Details";
+            showAlert(alertBox, "✓ Farm details updated successfully!", "success");
+            setTimeout(() => hideAlert(alertBox), 4000);
+          }
+        } catch (err) {
+          showAlert(alertBox, err.message || "Failed to update profile", "error");
+        } finally {
+          setLoading(saveBtn, false, "💾 Save Changes");
+        }
+      };
+    }
+
+    async function loadBuyerProduce() {
+      const grid = document.getElementById("produceListGrid");
+      if (!grid) return;
+
+      try {
+        const data = await apiFetch("/crops");
+        const rawCrops = data.crops || [];
+
+        // Deduplicate listings: ensure each listing is rendered only once
+        const seenIds = new Set();
+        const seenSignatures = new Set();
+        const crops = [];
+
+        for (const c of rawCrops) {
+          if (!c || !c._id || seenIds.has(String(c._id))) continue;
+          seenIds.add(String(c._id));
+
+          // Collapse identical duplicate test records
+          const cropKey = (c.cropType || c.crop || "").toLowerCase().trim();
+          const marketKey = (c.market || c.location || "").toLowerCase().trim();
+          const qtyKey = Number(c.quantityKg || c.quantity || 0);
+          const priceKey = Number(c.expectedPriceKg || c.expectedPricePerKg || 0);
+          const sig = `${cropKey}|${marketKey}|${qtyKey}|${priceKey}`;
+
+          if (sig && seenSignatures.has(sig)) continue;
+          seenSignatures.add(sig);
+
+          crops.push(c);
+        }
+
+        if (crops.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1; padding: 48px 20px; background: var(--bg-alt); border-radius: var(--radius); border: 1px dashed var(--ink-200);">
+              <div class="es-icon" style="font-size: 44px; margin-bottom: 12px;">🌾</div>
+              <h3 style="font-size: 18px; color: var(--ink-800); margin-bottom: 6px;">No Produce Currently Available</h3>
+              <p style="font-size: 13.5px; color: var(--ink-500); max-width: 420px; margin: 0 auto;">There are no active harvest listings available for procurement at this moment. Listings registered by farmers will appear here automatically.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = crops.map(c => {
+          const rawCrop = (c.cropType || c.crop || "").trim();
+          const cropName = rawCrop ? (rawCrop.charAt(0).toUpperCase() + rawCrop.slice(1)) : "Not provided";
+          const cropBadge = rawCrop ? `🌾 ${rawCrop.toUpperCase()}` : "🌾 PRODUCE";
+
+          const qty = Number(c.quantityKg || c.quantity || 0);
+          const volumeText = qty > 0 ? `${qty.toLocaleString("en-IN")} kg` : "Not provided";
+
+          const price = Number(c.expectedPriceKg || c.expectedPricePerKg || 0);
+          const hasPrice = !isNaN(price) && price > 0;
+          const priceDisplay = hasPrice ? `₹${price.toFixed(2)} / kg` : "Not provided";
+          const priceStyle = hasPrice ? "color: var(--green-700);" : "color: var(--ink-500); font-weight: 500;";
+
+          let locationText = "Not provided";
+          if (c.market && c.state) {
+            const m = c.market.trim();
+            const s = c.state.trim();
+            locationText = m.toLowerCase().includes(s.toLowerCase()) ? m : `${m}, ${s}`;
+          } else if (c.market) {
+            locationText = c.market.trim();
+          } else if (c.state) {
+            locationText = c.state.trim();
+          } else if (c.location) {
+            locationText = c.location.trim();
+          }
+
+          const farmerName = c.farmerName ? String(c.farmerName).trim() : "Registered Farmer";
+
+          const status = c.status || "available";
+          const isAvailable = (status === "available");
+          const statusLabel = isAvailable ? "Available" : (status === "in_negotiation" ? "In Negotiation" : "Sold");
+          const statusBadgeStyle = isAvailable
+            ? "background: var(--green-100); color: var(--green-800);"
+            : "background: var(--ink-100); color: var(--ink-700);";
+
+          const negUrl = `negotiation.html?crop=${encodeURIComponent(rawCrop)}&qty=${qty > 0 ? qty : ''}&price=${hasPrice ? price : ''}&farmerId=${encodeURIComponent(c.user || '')}&cropId=${encodeURIComponent(c._id || '')}`;
+
+          return `
+            <div class="produce-card" data-crop-id="${escapeHtml(c._id)}">
+              <div class="produce-card-header">
+                <div>
+                  <span class="group-crop-badge">${escapeHtml(cropBadge)}</span>
+                  <h4>${escapeHtml(cropName)}</h4>
+                </div>
+                <span class="sample-badge" style="${statusBadgeStyle}">${statusLabel}</span>
+              </div>
+              <div class="produce-meta-list">
+                <div class="produce-meta-row">
+                  <span class="produce-meta-label">Producer</span>
+                  <span class="produce-meta-value">${escapeHtml(farmerName)}</span>
+                </div>
+                <div class="produce-meta-row">
+                  <span class="produce-meta-label">Volume</span>
+                  <span class="produce-meta-value">${volumeText}</span>
+                </div>
+                <div class="produce-meta-row">
+                  <span class="produce-meta-label">Expected Rate</span>
+                  <span class="produce-meta-value ${hasPrice ? 'price-highlight' : 'muted-value'}">${priceDisplay}</span>
+                </div>
+                <div class="produce-meta-row">
+                  <span class="produce-meta-label">Location</span>
+                  <span class="produce-meta-value">${escapeHtml(locationText)}</span>
+                </div>
+              </div>
+              <div class="produce-card-actions">
+                ${isAvailable ? `
+                  <a href="${negUrl}" class="btn btn-primary btn-sm btn-block">
+                    Place Procurement Offer →
+                  </a>
+                ` : `
+                  <button class="btn btn-outline btn-sm btn-block" disabled style="opacity: 0.6; cursor: not-allowed;">
+                    Not Available
+                  </button>
+                `}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        grid.innerHTML = `<p style="color: #dc2626; font-size: 13.5px;">Error loading marketplace produce: ${err.message}</p>`;
+      }
+    }
+  </script>
 </body>
 </html>

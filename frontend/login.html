@@ -1,101 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login — AgriUnity</title>
-  <meta name="description" content="Login to your AgriUnity farmer account." />
+  <meta name="description" content="Login to your AgriUnity farmer or buyer account using your registered mobile number or email address." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-<div class="auth-page">
-  <div class="auth-card">
-    <a href="index.html" class="btn-back" style="align-self:flex-start;margin-bottom:16px;">← Back to Home</a>
-    <div class="auth-logo"><span>🌾</span> Agri<span class="accent">Unity</span></div>
-    <div class="auth-header">
-      <h2>Welcome Back</h2>
-      <p>Login to your farmer or buyer account to access predictions, groups, and negotiations.</p>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌾</span>
+        <span class="logo-text">Agri<span class="accent">Unity</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="prediction.html">Price Prediction</a>
+        <a href="grouping.html">Farmer Groups</a>
+        <a href="negotiation.html">AI Negotiation</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <div class="alert" id="alertBox" hidden></div>
-
-    <form id="loginForm" novalidate>
-      <div class="form-group">
-        <label for="phone">📱 Phone Number</label>
-        <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" required />
-        <div class="form-hint">The phone number you registered with.</div>
-        <div class="form-error" id="phoneError"></div>
-      </div>
-      <div class="form-group">
-        <label for="password">🔒 Password</label>
-        <div class="password-wrap">
-          <input type="password" id="password" name="password" placeholder="Enter your password" required />
-          <button type="button" class="password-toggle" id="togglePw" title="Show/hide password">👁</button>
+  <!-- ===== AUTH WRAPPER ===== -->
+  <main class="auth-page">
+    <div class="auth-grid">
+      <!-- Left Card: Login Form -->
+      <div class="auth-card">
+        <a href="index.html" class="btn-back">← Back to Home</a>
+        <div class="auth-logo">
+          <span class="logo-icon">🌾</span>
+          <span>Agri<span class="accent">Unity</span></span>
         </div>
-        <div class="form-error" id="pwError"></div>
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in with your registered mobile number or email address to access your dashboard.</p>
+        </div>
+
+        <div class="alert" id="alertBox" hidden></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="identifier">📱 Mobile Number or ✉️ Email Address</label>
+            <input type="text" id="identifier" name="identifier" placeholder="e.g. 9876543210 or ramesh@example.com" autocomplete="username" required />
+            <div class="form-hint">Enter your 10-digit mobile number or registered email address.</div>
+            <div class="form-error" id="idError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">🔒 Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" id="togglePw" title="Show/hide password" aria-label="Show or hide password">👁</button>
+            </div>
+            <div class="form-error" id="pwError"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginBtn" style="margin-top:10px;">
+            Login to Dashboard
+          </button>
+        </form>
+
+        <div class="divider"></div>
+        <div class="auth-footer">
+          Don't have an account? <a href="register.html">Create an account here</a>
+        </div>
       </div>
-      <button type="submit" class="btn btn-primary btn-block" id="loginBtn" style="margin-top:8px;">Login</button>
-    </form>
 
-    <div class="divider"></div>
-    <div class="auth-footer">
-      Don't have an account? <a href="register.html">Register here</a>
+      <!-- Right Card: Platform Benefits -->
+      <div class="benefits-card">
+        <span class="eyebrow" style="background:rgba(255,255,255,.2);color:white;border-color:rgba(255,255,255,.3);">Why Sign In?</span>
+        <h3>Your Personalized Agricultural Hub</h3>
+        <ul class="benefit-list" style="margin-top:20px;">
+          <li>
+            <span style="font-size:22px;">💰</span>
+            <div>
+              <strong>Saved Predictions</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Historical mandi forecasts are automatically preserved for review.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">👥</span>
+            <div>
+              <strong>Bulk Selling Power</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Join or initiate localized farmer groups to reduce transportation overhead.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">🤖</span>
+            <div>
+              <strong>Intelligent AI Mediator</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Automate negotiations with buyers while strictly safeguarding your floor price.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">🛡️</span>
+            <div>
+              <strong>Transparent Deal Archives</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Review past accepted, countered, and closed negotiations at any time.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
-    <div class="auth-footer" style="margin-top:8px;">
-      <a href="index.html">← Back to Home</a>
+  </main>
+
+  <footer class="footer" style="padding:28px 0 20px;">
+    <div class="footer-bottom">
+      <p>© 2026 AgriUnity — Major Project · Dept. of ECE. Built for farmers, powered by AI.</p>
     </div>
-  </div>
-</div>
+  </footer>
 
-<script src="script.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  redirectIfLoggedIn();
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      redirectIfLoggedIn();
 
-  const form     = document.getElementById("loginForm");
-  const alertBox = document.getElementById("alertBox");
-  const loginBtn = document.getElementById("loginBtn");
-  const togglePw = document.getElementById("togglePw");
-  const pwInput  = document.getElementById("password");
+      const form     = document.getElementById("loginForm");
+      const alertBox = document.getElementById("alertBox");
+      const loginBtn = document.getElementById("loginBtn");
+      const togglePw = document.getElementById("togglePw");
+      const pwInput  = document.getElementById("password");
+      const idInput  = document.getElementById("identifier");
+      const idError  = document.getElementById("idError");
+      const pwError  = document.getElementById("pwError");
 
-  togglePw.addEventListener("click", () => {
-    pwInput.type = pwInput.type === "password" ? "text" : "password";
-    togglePw.textContent = pwInput.type === "password" ? "👁" : "🙈";
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    hideAlert(alertBox);
-
-    const phone    = document.getElementById("phone").value.trim();
-    const password = pwInput.value;
-
-    // Client-side validation
-    let valid = true;
-    if (!/^\d{10}$/.test(phone)) {
-      document.getElementById("phoneError").textContent = "Enter a valid 10-digit phone number.";
-      valid = false;
-    } else { document.getElementById("phoneError").textContent = ""; }
-    if (!password) {
-      document.getElementById("pwError").textContent = "Password is required.";
-      valid = false;
-    } else { document.getElementById("pwError").textContent = ""; }
-    if (!valid) return;
-
-    setLoading(loginBtn, true, "Logging in...");
-    try {
-      const data = await apiFetch("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ phone, password })
+      togglePw.addEventListener("click", () => {
+        pwInput.type = pwInput.type === "password" ? "text" : "password";
+        togglePw.textContent = pwInput.type === "password" ? "👁" : "🙈";
       });
-      setAuth(data.token, data.user);
-      showAlert(alertBox, "Login successful! Redirecting...", "success");
-      setTimeout(() => { window.location.href = "dashboard.html"; }, 800);
-    } catch (err) {
-      showAlert(alertBox, err.message || "Login failed. Please try again.", "error");
-      setLoading(loginBtn, false, "Login");
-    }
-  });
-});
-</script>
+
+      idInput.addEventListener("input", () => { idError.textContent = ""; });
+      pwInput.addEventListener("input", () => { pwError.textContent = ""; });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert(alertBox);
+
+        const identifier = idInput.value.trim();
+        const password   = pwInput.value;
+
+        let valid = true;
+        if (!identifier) {
+          idError.textContent = "Please enter your mobile number or email address.";
+          valid = false;
+        } else if (identifier.includes("@")) {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
+            idError.textContent = "Please enter a valid email address.";
+            valid = false;
+          }
+        } else {
+          // If digits, verify 10 digits
+          const digits = identifier.replace(/[\s\-\(\)\+]/g, "").slice(-10);
+          if (!/^\d{10}$/.test(digits)) {
+            idError.textContent = "Please enter a valid 10-digit mobile number or email.";
+            valid = false;
+          }
+        }
+
+        if (!password) {
+          pwError.textContent = "Password is required.";
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        setLoading(loginBtn, true, "Authenticating...");
+
+        try {
+          const data = await apiFetch("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({ identifier, password, phone: identifier })
+          });
+
+          setAuth(data.token, data.user);
+          showAlert(alertBox, "Login successful! Opening dashboard...", "success");
+          
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 600);
+        } catch (err) {
+          showAlert(alertBox, err.message || "Login failed. Please verify your credentials.", "error");
+          setLoading(loginBtn, false, "Login to Dashboard");
+        }
+      });
+    });
+  </script>
 </body>
 </html>

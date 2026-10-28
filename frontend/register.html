@@ -1,179 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Register — AgriUnity</title>
-  <meta name="description" content="Create your AgriUnity farmer or buyer account to access AI price predictions, farmer groups, and negotiation tools." />
+  <meta name="description" content="Create your AgriUnity farmer or buyer account to access AI crop price forecasts, bulk collectives, and transparent deal negotiation." />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="logo"><span class="logo-icon">🌾</span><span>Agri<span class="accent">Unity</span></span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="index.html#features">Features</a>
-      <a href="index.html#how-it-works">How It Works</a>
-      <a href="prediction.html">Price Prediction</a>
-      <a href="grouping.html">Farmer Groups</a>
-      <a href="negotiation.html">AI Negotiation</a>
-      <a href="login.html" class="btn btn-outline btn-sm" id="navLoginBtn">Login</a>
-      <a href="register.html" class="btn btn-primary btn-sm" id="navRegisterBtn">Register</a>
-      <span class="user-badge" id="navUserBadge" hidden><span class="avatar" id="navAvatar">F</span><span id="navUserName">Farmer</span></span>
-      <a href="dashboard.html" class="btn btn-primary btn-sm" id="navDashBtn" hidden>Dashboard</a>
-      <button class="btn btn-outline btn-sm" id="navLogoutBtn" hidden>Logout</button>
-    </div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
 
-<section class="section" style="background:var(--green-50);">
-  <div class="container" style="max-width:900px;">
-    <a href="index.html" class="btn-back">← Back to Home</a>
-    <div style="text-align:center;margin-bottom:32px;">
-      <span class="eyebrow">Join AgriUnity</span>
-      <h2>Create Your Account</h2>
-      <p>Register as a Farmer or Buyer to access price predictions, farmer groups, and negotiations.</p>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌾</span>
+        <span class="logo-text">Agri<span class="accent">Unity</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="prediction.html">Price Prediction</a>
+        <a href="grouping.html">Farmer Groups</a>
+        <a href="negotiation.html">AI Negotiation</a>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start;">
-      <!-- Registration Form -->
-      <div style="background:white;border-radius:var(--radius-xl);padding:36px 32px;box-shadow:var(--shadow);">
+  <!-- ===== AUTH WRAPPER ===== -->
+  <main class="auth-page">
+    <div class="auth-grid">
+      <!-- Left Card: Registration Form -->
+      <div class="auth-card">
+        <a href="index.html" class="btn-back">← Back to Home</a>
+        <div class="auth-logo">
+          <span class="logo-icon">🌾</span>
+          <span>Agri<span class="accent">Unity</span></span>
+        </div>
+        <div class="auth-header">
+          <h2>Create Your Account</h2>
+          <p>Register as a Farmer to pool harvests or as a Buyer to procure farm-fresh commodities directly.</p>
+        </div>
+
         <div class="alert" id="alertBox" hidden></div>
 
         <form id="registerForm" novalidate>
           <div class="form-group">
             <label for="name">👤 Full Name *</label>
-            <input type="text" id="name" name="name" placeholder="e.g. Ramesh Kumar" required />
+            <input type="text" id="name" name="name" placeholder="e.g. Ramesh Kumar" autocomplete="name" required />
             <div class="form-error" id="nameError"></div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="phone">📱 Phone Number *</label>
-              <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" required />
+              <label for="phone">📱 Mobile Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel" required />
               <div class="form-error" id="phoneError"></div>
             </div>
             <div class="form-group">
-              <label for="location">📍 District / Location *</label>
-              <input type="text" id="location" name="location" placeholder="e.g. Warangal, Telangana" required />
-              <div class="form-error" id="locError"></div>
+              <label for="email">✉️ Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="e.g. ramesh@example.com" autocomplete="email" required />
+              <div class="form-error" id="emailError"></div>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="role">👨‍🌾 Role</label>
-            <select id="role" name="role">
-              <option value="farmer" selected>Farmer</option>
-              <option value="buyer">Buyer</option>
+            <label for="role">🌾 Account Role *</label>
+            <select id="role" name="role" required>
+              <option value="farmer" selected>Farmer — I produce and sell crops</option>
+              <option value="buyer">Buyer — I procure agricultural commodities</option>
             </select>
+            <div class="form-hint">Your role customizes your dashboard tools and access rights.</div>
           </div>
 
-          <div style="border-top:1px solid var(--ink-100);padding-top:18px;margin-top:8px;">
-            <p style="font-size:13px;font-weight:600;color:var(--green-700);margin-bottom:14px;">🔒 Set Password</p>
+          <!-- OPTIONAL FARM DETAILS (FARMER ONLY) -->
+          <div id="farmDetailsSection" class="farm-details-section">
+            <div class="farm-section-header">
+              <div class="farm-section-title">
+                <span>🚜</span> Farm Details (Optional)
+              </div>
+              <span class="sample-badge">Can complete later</span>
+            </div>
+            <p style="font-size: 12.5px; color: var(--ink-500); margin-bottom: 14px;">
+              Provide your farm specifications now, or update them anytime from your Farmer Dashboard.
+            </p>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="state">State</label>
+                <select id="state">
+                  <option value="">Select State</option>
+                  <option value="Telangana">Telangana</option>
+                  <option value="Andhra Pradesh">Andhra Pradesh</option>
+                  <option value="Karnataka">Karnataka</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Rajasthan">Rajasthan</option>
+                  <option value="Madhya Pradesh">Madhya Pradesh</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Punjab">Punjab</option>
+                  <option value="Gujarat">Gujarat</option>
+                  <option value="Tamil Nadu">Tamil Nadu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="district">District</label>
+                <input type="text" id="district" placeholder="e.g. Warangal" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="village">Village or Town</label>
+                <input type="text" id="village" placeholder="e.g. Hasanparthy" />
+              </div>
+              <div class="form-group">
+                <label for="pincode">Pincode</label>
+                <input type="text" id="pincode" placeholder="e.g. 506002" maxlength="6" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="farmSize">Total Farm Size (Acres)</label>
+                <input type="number" id="farmSize" min="0.1" step="0.1" placeholder="e.g. 4.5" />
+              </div>
+              <div class="form-group">
+                <label for="primaryCrop">Primary Crop</label>
+                <select id="primaryCrop">
+                  <option value="">Select Primary Crop</option>
+                  <option value="tomato">Tomato</option>
+                  <option value="onion">Onion</option>
+                  <option value="potato">Potato</option>
+                  <option value="rice">Rice (Paddy)</option>
+                  <option value="wheat">Wheat</option>
+                  <option value="bajra">Bajra (Pearl Millet)</option>
+                  <option value="maize">Maize</option>
+                  <option value="soyabean">Soyabean</option>
+                  <option value="cotton">Cotton</option>
+                  <option value="sugarcane">Sugarcane</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="soilType">Soil Type</label>
+              <select id="soilType">
+                <option value="">Select Soil Type</option>
+                <option value="black">Black Soil (Regur)</option>
+                <option value="red">Red Soil</option>
+                <option value="alluvial">Alluvial Soil</option>
+                <option value="laterite">Laterite Soil</option>
+                <option value="sandy">Sandy Loam</option>
+                <option value="clay">Clay Loam</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Passwords -->
+          <div style="border-top: 1px solid var(--ink-100); padding-top: 16px; margin-top: 14px;">
+            <p style="font-size: 13px; font-weight: 700; color: var(--green-800); margin-bottom: 12px;">
+              🔒 Set Secure Password
+            </p>
             <div class="form-group">
               <label for="password">Password *</label>
               <div class="password-wrap">
-                <input type="password" id="password" name="password" placeholder="Min. 6 characters" required />
-                <button type="button" class="password-toggle" id="togglePw1">👁</button>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" id="togglePw1" title="Show/hide password" aria-label="Show or hide password">👁</button>
               </div>
               <div class="form-error" id="pwError"></div>
             </div>
+
             <div class="form-group">
               <label for="confirmPassword">Confirm Password *</label>
               <div class="password-wrap">
-                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required />
-                <button type="button" class="password-toggle" id="togglePw2">👁</button>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" required />
+                <button type="button" class="password-toggle" id="togglePw2" title="Show/hide password" aria-label="Show or hide password">👁</button>
               </div>
               <div class="form-error" id="cpwError"></div>
             </div>
           </div>
 
-          <div style="background:var(--green-50);padding:14px;border-radius:var(--radius-sm);margin:16px 0;font-size:13px;color:var(--ink-700);border:1px solid var(--green-200);">
-            ℹ️ By registering, your data is stored securely. Phone numbers are used as login identifiers.
+          <!-- Terms Consent -->
+          <div class="checkbox-row">
+            <input type="checkbox" id="terms" required checked />
+            <label for="terms">
+              I agree to AgriUnity's terms and consent to my registration details being used for verified agricultural market operations.
+            </label>
           </div>
+          <div class="form-error" id="termsError" style="margin-top: -10px; margin-bottom: 12px;"></div>
 
-          <button type="submit" class="btn btn-primary btn-block" id="registerBtn">🌱 Create Account</button>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="registerBtn" style="margin-top: 10px;">
+            🌱 Complete Registration
+          </button>
         </form>
-        <div class="auth-footer" style="margin-top:20px;">Already have an account? <a href="login.html">Login here</a></div>
+
+        <div class="divider"></div>
+        <div class="auth-footer">
+          Already registered? <a href="login.html">Sign in with mobile or email</a>
+        </div>
       </div>
 
-      <!-- Benefits Sidebar -->
-      <div style="display:flex;flex-direction:column;gap:18px;">
-        <div style="background:linear-gradient(135deg,var(--green-700),var(--green-500));border-radius:var(--radius-lg);padding:28px 22px;color:white;box-shadow:var(--shadow-green);">
-          <h3 style="color:white;margin-bottom:16px;">🎯 What You Get</h3>
-          <ul style="display:flex;flex-direction:column;gap:12px;">
-            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>📈</span>AI crop price predictions</li>
-            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>👨‍🌾</span>Find & join farmer groups / bulk selling</li>
-            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:12px;"><span>🤖</span>AI negotiation mediator</li>
-            <li style="display:flex;align-items:flex-start;gap:12px;font-size:14px;"><span>📊</span>7-day market trend charts</li>
-          </ul>
-        </div>
-        <div style="background:white;border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-sm);border-left:4px solid var(--green-500);">
-          <h4 style="color:var(--green-700);margin-bottom:8px;">📋 Role Authorization</h4>
-          <p style="font-size:13px;color:var(--ink-600);line-height:1.5;">Select Farmer to manage crops and join collectives, or Buyer to procure bulk produce and place offers.</p>
-        </div>
+      <!-- Right Card: Role Benefits -->
+      <div class="benefits-card">
+        <span class="eyebrow" style="background:rgba(255,255,255,.2);color:white;border-color:rgba(255,255,255,.3);">The AgriUnity Advantage</span>
+        <h3>Why Join The Platform?</h3>
+        <ul class="benefit-list" style="margin-top:20px;">
+          <li>
+            <span style="font-size:22px;">📊</span>
+            <div>
+              <strong>Predictive Price Discovery</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Utilize historical mandi trends to forecast optimal dispatch dates and revenue.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">👨‍🌾</span>
+            <div>
+              <strong>Collective Scale</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Smallholders pool harvest yields to form competitive commercial lots.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">🤖</span>
+            <div>
+              <strong>Simulated Deal Mediation</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Automated counter-offers ensure you never sell below your specified floor price.</p>
+            </div>
+          </li>
+          <li>
+            <span style="font-size:22px;">📦</span>
+            <div>
+              <strong>Direct Procurement Link</strong>
+              <p style="font-size:13px;opacity:.9;margin:2px 0 0;">Connect directly with institutional buyers, eliminating middlemen deductions.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== REGISTRATION SUCCESS MODAL POPUP ===== -->
+  <div class="modal-overlay" id="successModal" hidden>
+    <div class="modal-card">
+      <div class="modal-icon">🎉</div>
+      <h2 id="modalWelcomeTitle">Welcome to AgriUnity!</h2>
+      <p id="modalWelcomeSub">Your account has been created and verified. You are now automatically authenticated.</p>
+      
+      <div style="font-size: 12px; color: var(--ink-500); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;">
+        Official Account Identifier
+      </div>
+      <div class="farmer-id-box" id="modalAccountId">—</div>
+      <p class="modal-note" id="modalRoleNote">—</p>
+
+      <div class="modal-actions" id="modalActionContainer">
+        <!-- Injected dynamically based on role -->
       </div>
     </div>
   </div>
-</section>
 
-<footer class="footer" style="padding:32px 0 20px;">
-  <div class="footer-bottom"><p>© 2026 AgriUnity — Major Project · G. Pranathi, V. Vaishnavi, T. Srivani</p></div>
-</footer>
+  <footer class="footer" style="padding:28px 0 20px;">
+    <div class="footer-bottom">
+      <p>© 2026 AgriUnity — Major Project · Dept. of ECE. Built for farmers, powered by AI.</p>
+    </div>
+  </footer>
 
-<script src="script.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  redirectIfLoggedIn();
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      redirectIfLoggedIn();
 
-  const alertBox = document.getElementById("alertBox");
-  const regBtn   = document.getElementById("registerBtn");
+      const roleSelect   = document.getElementById("role");
+      const farmSection  = document.getElementById("farmDetailsSection");
+      const alertBox     = document.getElementById("alertBox");
+      const regBtn       = document.getElementById("registerBtn");
 
-  // Password toggles
-  [["togglePw1","password"],["togglePw2","confirmPassword"]].forEach(([btnId, inputId]) => {
-    const btn = document.getElementById(btnId), inp = document.getElementById(inputId);
-    btn.addEventListener("click", () => {
-      inp.type = inp.type === "password" ? "text" : "password";
-      btn.textContent = inp.type === "password" ? "👁" : "🙈";
-    });
-  });
+      // Toggle Farmer Details visibility based on role selection
+      function updateRoleFields() {
+        const isFarmer = (roleSelect.value === "farmer");
+        if (farmSection) {
+          farmSection.hidden = !isFarmer;
+          farmSection.style.display = isFarmer ? "block" : "none";
+        }
+      }
+      roleSelect.addEventListener("change", updateRoleFields);
+      updateRoleFields();
 
-  document.getElementById("registerForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    hideAlert(alertBox);
-
-    const name            = document.getElementById("name").value.trim();
-    const phone           = document.getElementById("phone").value.trim();
-    const location        = document.getElementById("location").value.trim();
-    const role            = document.getElementById("role").value;
-    const password        = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
-
-    let valid = true;
-    const setErr = (id, msg) => { document.getElementById(id).textContent = msg; if (msg) valid = false; };
-    setErr("nameError", name ? "" : "Full name is required.");
-    setErr("phoneError", /^\d{10}$/.test(phone) ? "" : "Enter a valid 10-digit phone number.");
-    setErr("locError", location ? "" : "Location / district is required.");
-    setErr("pwError", password.length >= 6 ? "" : "Password must be at least 6 characters.");
-    setErr("cpwError", password === confirmPassword ? "" : "Passwords do not match.");
-    if (!valid) return;
-
-    setLoading(regBtn, true, "Creating account...");
-    try {
-      const data = await apiFetch("/auth/register", {
-        method: "POST",
-        body: JSON.stringify({ name, phone, location, role, password, confirmPassword })
+      // Password visibility toggles
+      [["togglePw1", "password"], ["togglePw2", "confirmPassword"]].forEach(([btnId, inputId]) => {
+        const btn = document.getElementById(btnId);
+        const inp = document.getElementById(inputId);
+        btn.addEventListener("click", () => {
+          inp.type = inp.type === "password" ? "text" : "password";
+          btn.textContent = inp.type === "password" ? "👁" : "🙈";
+        });
       });
-      setAuth(data.token, data.user);
-      showAlert(alertBox, "Account created successfully! Redirecting to dashboard...", "success");
-      setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
-    } catch (err) {
-      showAlert(alertBox, err.message || "Registration failed.", "error");
-      setLoading(regBtn, false, "🌱 Create Account");
+
+      // Clear field errors on input
+      ["name", "phone", "email", "password", "confirmPassword", "terms"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", () => {
+            const err = document.getElementById(id + "Error") || (id === "confirmPassword" ? document.getElementById("cpwError") : null);
+            if (err) err.textContent = "";
+          });
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        hideAlert(alertBox);
+
+        const name            = document.getElementById("name").value.trim();
+        const phone           = document.getElementById("phone").value.trim();
+        const email           = document.getElementById("email").value.trim();
+        const role            = roleSelect.value;
+        const password        = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const terms           = document.getElementById("terms").checked;
+
+        let valid = true;
+
+        if (!name) {
+          document.getElementById("nameError").textContent = "Full name is required.";
+          valid = false;
+        } else {
+          document.getElementById("nameError").textContent = "";
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+          document.getElementById("phoneError").textContent = "Enter a valid 10-digit mobile number.";
+          valid = false;
+        } else {
+          document.getElementById("phoneError").textContent = "";
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+          document.getElementById("emailError").textContent = "Email address is required.";
+          valid = false;
+        } else if (!emailRegex.test(email)) {
+          document.getElementById("emailError").textContent = "Enter a valid email address (e.g. name@example.com).";
+          valid = false;
+        } else {
+          document.getElementById("emailError").textContent = "";
+        }
+
+        if (password.length < 6) {
+          document.getElementById("pwError").textContent = "Password must be at least 6 characters.";
+          valid = false;
+        } else {
+          document.getElementById("pwError").textContent = "";
+        }
+
+        if (password !== confirmPassword) {
+          document.getElementById("cpwError").textContent = "Passwords do not match.";
+          valid = false;
+        } else {
+          document.getElementById("cpwError").textContent = "";
+        }
+
+        if (!terms) {
+          document.getElementById("termsError").textContent = "You must agree to the terms to register.";
+          valid = false;
+        } else {
+          document.getElementById("termsError").textContent = "";
+        }
+
+        if (!valid) return;
+
+        setLoading(regBtn, true, "Registering Account...");
+
+        const payload = {
+          name,
+          phone,
+          email,
+          role,
+          password,
+          confirmPassword,
+          termsAccepted: terms
+        };
+
+        // Attach optional farm details ONLY if role is Farmer
+        if (role === "farmer") {
+          const state       = document.getElementById("state").value;
+          const district    = document.getElementById("district").value.trim();
+          const village     = document.getElementById("village").value.trim();
+          const pincode     = document.getElementById("pincode").value.trim();
+          const farmSize    = parseFloat(document.getElementById("farmSize").value) || 0;
+          const primaryCrop = document.getElementById("primaryCrop").value;
+          const soilType    = document.getElementById("soilType").value;
+
+          if (state)       payload.state       = state;
+          if (district)    payload.district    = district;
+          if (village)     payload.village     = village;
+          if (pincode)     payload.pincode     = pincode;
+          if (farmSize)    payload.farmSize    = farmSize;
+          if (primaryCrop) payload.primaryCrop = primaryCrop;
+          if (soilType)    payload.soilType    = soilType;
+
+          if (district || state) {
+            payload.location = village && district ? `${village}, ${district}` : (district || state);
+          }
+        }
+
+        try {
+          const data = await apiFetch("/auth/register", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+
+          // Establish authentication token and session immediately
+          if (data.token && data.user) {
+            setAuth(data.token, data.user);
+          }
+
+          // Trigger registration success popup modal
+          showSuccessPopup(data.user);
+        } catch (err) {
+          const msg = err.message || "Registration failed. Please check inputs.";
+          if (err.status === 409) {
+            if (msg.includes("email")) {
+              document.getElementById("emailError").textContent = msg;
+            } else if (msg.includes("mobile") || msg.includes("phone")) {
+              document.getElementById("phoneError").textContent = msg;
+            }
+          }
+          showAlert(alertBox, msg, "error");
+          setLoading(regBtn, false, "🌱 Complete Registration");
+        }
+      });
+    });
+
+    function showSuccessPopup(user) {
+      const modal = document.getElementById("successModal");
+      const title = document.getElementById("modalWelcomeTitle");
+      const sub   = document.getElementById("modalWelcomeSub");
+      const idBox = document.getElementById("modalAccountId");
+      const note  = document.getElementById("modalRoleNote");
+      const act   = document.getElementById("modalActionContainer");
+
+      const isFarmer = (user.role === "farmer");
+      title.textContent = `Welcome to AgriUnity, ${user.name}!`;
+      sub.textContent = `Your ${isFarmer ? 'Farmer' : 'Buyer'} account is active and you are securely logged in.`;
+      
+      const realId = user._id || user.id || "AGRI-" + Math.floor(100000 + Math.random() * 900000);
+      idBox.textContent = realId;
+      note.textContent = `Registered with ${user.email} and mobile ${user.phone}.`;
+
+      if (isFarmer) {
+        act.innerHTML = `
+          <a href="dashboard.html" class="btn btn-primary btn-lg">🌾 Go to Farmer Dashboard</a>
+          <a href="prediction.html" class="btn btn-outline">📈 Predict Crop Price Shortcut →</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.location.href='dashboard.html'" style="color:var(--ink-500);border-color:transparent;">Dismiss</button>
+        `;
+      } else {
+        act.innerHTML = `
+          <a href="dashboard.html" class="btn btn-primary btn-lg">💼 Go to Buyer Dashboard</a>
+          <a href="dashboard.html#availableProduceSection" class="btn btn-outline">🛒 Browse Produce Marketplace →</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.location.href='dashboard.html'" style="color:var(--ink-500);border-color:transparent;">Dismiss</button>
+        `;
+      }
+
+      modal.hidden = false;
+      modal.style.display = "flex";
     }
-  });
-});
-</script>
+  </script>
 </body>
 </html>
