@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crop Price Prediction — AgriUnity</title>
   <meta name="description" content="ML-powered crop price prediction using historical mandi data. Get modal market forecasts and 7-day trend visualizations." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate icon" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,6 +22,7 @@
         <span class="logo-text">Agri<span class="accent">Unity</span></span>
       </a>
       <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
         <a href="index.html#features">Features</a>
         <a href="index.html#how-it-works">How It Works</a>
         <a href="prediction.html" class="active">Price Prediction</a>
@@ -49,7 +52,7 @@
         <span class="eyebrow">Machine Learning Forecasting</span>
         <h1>Crop Price Prediction</h1>
         <p>
-          Configure your crop specifications below. Our trained Random Forest regressor evaluates historical AGMARKNET mandi distributions to estimate expected market rates.
+          Configure your crop specifications below. Our trained Random Forest regressor evaluates synthetic prototype mandi distributions across 8 states to estimate expected market rates.
         </p>
       </div>
 
@@ -82,38 +85,37 @@
                   <option value="soyabean">Soyabean</option>
                   <option value="cotton">Cotton</option>
                   <option value="sugarcane">Sugarcane</option>
+                  <option value="chickpea">Chickpea (Gram)</option>
+                  <option value="groundnut">Groundnut</option>
                 </select>
+                <div class="form-hint">Select the agricultural commodity to forecast.</div>
               </div>
 
               <div class="form-group">
                 <label for="state">📍 State *</label>
                 <select id="state" required>
                   <option value="">Select state</option>
-                  <option value="andhra pradesh">Andhra Pradesh</option>
-                  <option value="telangana">Telangana</option>
-                  <option value="karnataka">Karnataka</option>
-                  <option value="maharashtra">Maharashtra</option>
-                  <option value="rajasthan">Rajasthan</option>
-                  <option value="madhya pradesh">Madhya Pradesh</option>
-                  <option value="uttar pradesh">Uttar Pradesh</option>
-                  <option value="punjab">Punjab</option>
-                  <option value="gujarat">Gujarat</option>
-                  <option value="tamil nadu">Tamil Nadu</option>
+                  <optgroup label="Supported States (Model Training Coverage — 8 States)">
+                    <option value="karnataka">Karnataka</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="rajasthan">Rajasthan</option>
+                    <option value="madhya pradesh">Madhya Pradesh</option>
+                    <option value="uttar pradesh">Uttar Pradesh</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="gujarat">Gujarat</option>
+                    <option value="bihar">Bihar</option>
+                  </optgroup>
+                  <optgroup label="Upcoming Regions (Data Ingestion in Progress)">
+                    <option value="telangana">Telangana (Upcoming)</option>
+                    <option value="andhra pradesh">Andhra Pradesh (Upcoming)</option>
+                    <option value="tamil nadu">Tamil Nadu (Upcoming)</option>
+                  </optgroup>
                 </select>
+                <div class="form-hint" id="stateHint">State determines regional APMC mandi distribution.</div>
               </div>
             </div>
 
             <div class="form-row-2">
-              <div class="form-group">
-                <label for="season">🌤️ Season *</label>
-                <select id="season" required>
-                  <option value="">Select season</option>
-                  <option value="kharif">Kharif (Monsoon / Autumn)</option>
-                  <option value="rabi">Rabi (Winter / Spring)</option>
-                  <option value="zaid">Zaid (Summer)</option>
-                </select>
-              </div>
-
               <div class="form-group">
                 <label for="harvestMonth">📅 Harvest Month *</label>
                 <select id="harvestMonth" required>
@@ -131,14 +133,9 @@
                   <option value="11">November</option>
                   <option value="12">December</option>
                 </select>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-group">
-                <label for="quantityKg">⚖️ Harvest Volume (kg) *</label>
-                <input type="number" id="quantityKg" min="1" step="1" placeholder="e.g. 5000" required />
-                <div class="form-hint">Total volume in kilograms. (1 Quintal = 100 kg)</div>
+                <div class="form-hint" id="seasonHint">
+                  🌤️ Season: <strong id="derivedSeasonName" style="color:var(--green-700);">Kharif</strong> (auto-derived from calendar)
+                </div>
               </div>
 
               <div class="form-group">
@@ -166,17 +163,28 @@
                   <option value="Ahmedabad Jamalpur Mandi">Ahmedabad Jamalpur Mandi</option>
                   <option value="Koyambedu (Chennai APMC)">Koyambedu (Chennai APMC)</option>
                 </select>
-                <div class="form-hint">Regional APMC trading hub.</div>
+                <div class="form-hint">Regional APMC hub (identifies intended market; model predicts state-level distribution).</div>
               </div>
             </div>
 
-            <div class="alert alert-info" style="font-size: 13px; margin: 16px 0;">
-              ℹ️ <strong>Trained Features:</strong> Model predictions are calculated on Crop Type, State, Season, and Harvest Month features.
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label for="quantityKg">⚖️ Harvest Volume (kg) <span style="font-weight:400; color:var(--ink-400); font-size:12px;">(Optional)</span></label>
+              <input type="number" id="quantityKg" min="1" step="1" placeholder="e.g. 5000 (optional)" />
+              <div class="form-hint">Optional — leave blank to see market unit rate, or enter volume to calculate estimated gross revenue.</div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg" id="predictBtn">
-              🤖 Run AI Price Forecast
-            </button>
+            <div class="alert alert-info" style="font-size: 13px; margin: 16px 0; background: #f0fdf4; border-color: #bbf7d0; color: #166534;">
+              💡 <strong>Farmer Guidance:</strong> Model predicts modal APMC price per quintal and per kg. Season is automatically mapped to your harvest month. Volume is optional and used solely to calculate gross revenue.
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+              <button type="submit" class="btn btn-primary btn-lg" id="predictBtn" style="flex: 1;">
+                🤖 Run AI Price Forecast
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="resetBtn" title="Reset form and results" style="padding: 12px 18px;">
+                🔄 Reset
+              </button>
+            </div>
           </form>
         </div>
 
@@ -188,7 +196,7 @@
             <p>Select your harvest details and run the forecast. AgriUnity calculates:</p>
             <ul style="text-align: left; margin: 16px auto; max-width: 280px; display: flex; flex-direction: column; gap: 8px;">
               <li style="font-size: 14px;">📈 <strong>Predicted price</strong> in ₹/kg &amp; ₹/quintal</li>
-              <li style="font-size: 14px;">💰 <strong>Estimated total revenue</strong></li>
+              <li style="font-size: 14px;">💰 <strong>Estimated gross revenue</strong> (when volume is supplied)</li>
               <li style="font-size: 14px;">📊 <strong>7-Day indicative trend curve</strong></li>
               <li style="font-size: 14px;">📉 <strong>Model evaluation metrics</strong> (MAE, R²)</li>
             </ul>
@@ -201,11 +209,12 @@
             </div>
 
             <div class="disclaimer-badge">
-              ⚠️ Prototype estimate based on historical APMC mandi distributions — not live spot rates.
+              <span>ℹ️</span>
+              <span><strong>Prototype Demonstration Model:</strong> Price forecasts and market trends reflect synthetic sample distributions across 8 states.</span>
             </div>
 
             <div class="result-metrics">
-              <div class="metric">
+              <div class="metric metric-hero">
                 <div class="metric-icon">💰</div>
                 <div class="metric-label">Estimated Rate</div>
                 <div class="metric-value" id="priceKg">—</div>
@@ -216,31 +225,67 @@
                 <div class="metric-icon">📦</div>
                 <div class="metric-label">Mandi Quintal Rate</div>
                 <div class="metric-value" id="priceQtl">—</div>
-                <div class="metric-unit">₹ / quintal</div>
+                <div class="metric-unit">₹ / quintal (100 kg)</div>
               </div>
 
               <div class="metric" style="background: var(--green-100); border-color: var(--green-300);">
                 <div class="metric-icon">💵</div>
-                <div class="metric-label">Est. Revenue</div>
+                <div class="metric-label">Est. Gross Revenue</div>
                 <div class="metric-value" id="revenue" style="font-size: 17px;">—</div>
                 <div class="metric-unit" id="revenueQty">—</div>
               </div>
             </div>
-            <p class="metric-note">Revenue = predicted ₹/kg × total quantity in kg.</p>
+            <p class="metric-note" id="revenueNote">Revenue = predicted rate × volume. Excludes transport, handling, and APMC market fees.</p>
 
             <div class="chart-wrap">
-              <div class="trend-label">📊 7-Day Indicative Mandi Trend (₹/kg)</div>
-              <canvas id="priceChart" height="150"></canvas>
+              <div class="chart-header">
+                <div class="chart-title-group">
+                  <h4 class="chart-title" id="chartTitle">📊 Historical Mandi Prices vs. Model Estimate</h4>
+                  <span class="chart-badge" id="chartBadge">Prototype Benchmark</span>
+                </div>
+                <div class="chart-unit-indicator">₹/kg · ₹/quintal</div>
+              </div>
+
+              <div class="chart-meta-bar" id="chartMetaBar">
+                <span id="chartScopeText">Scope: State-level modal average</span>
+                <span id="chartDateRangeText">Recent Market Trends</span>
+              </div>
+
+              <div class="chart-canvas-container" id="chartCanvasContainer">
+                <canvas id="priceChart"></canvas>
+              </div>
+
+              <div class="chart-empty-state" id="chartEmptyState" style="display: none;">
+                <div style="padding: 24px 16px; text-align: center; width: 100%;">
+                  <div style="font-size: 26px; margin-bottom: 6px;">📊</div>
+                  <div style="font-size: 13.5px; font-weight: 600; color: #334155; margin-bottom: 6px;" id="chartEmptyTitle">
+                    Historical mandi-price data is unavailable for this selection. The model estimate is still available.
+                  </div>
+                  <div style="font-size: 12px; color: #64748b; max-width: 440px; margin: 0 auto; line-height: 1.5;" id="chartEmptyReason">
+                    No matching transaction records found in the prototype mandi dataset.
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-credibility-note" id="chartCredibilityNote">
+                ℹ️ <strong>Prototype Comparison Note:</strong> Plotted points represent modal prices from the prototype mandi dataset (synthetic records formatted after APMC mandis). The horizontal reference line displays the Random Forest model's estimated modal rate for your selected harvest parameters.
+              </div>
             </div>
 
-            <div style="background: var(--green-50); border-radius: var(--radius-sm); padding: 14px; border: 1px solid var(--green-200); margin-top: 14px;">
-              <p style="font-size: 12.5px; font-weight: 700; color: var(--green-800); margin-bottom: 4px;">🧠 Model Insights</p>
-              <p style="font-size: 12px; color: var(--ink-600);" id="modelInfo">—</p>
+            <div style="background: var(--green-50); border-radius: var(--radius); padding: 16px; border: 1px solid var(--green-200); margin-top: 14px;">
+              <p style="font-size: 13px; font-weight: 700; color: var(--green-800); margin-bottom: 6px;">🌾 Market Recommendation &amp; Next Steps</p>
+              <p style="font-size: 12.5px; color: var(--ink-700); line-height: 1.55;" id="farmerRecommendation">—</p>
+            </div>
+
+            <div style="background: #f8fafc; border-radius: var(--radius-sm); padding: 12px 14px; border: 1px solid var(--ink-100); margin-top: 14px;">
+              <p style="font-size: 12px; font-weight: 600; color: var(--ink-700); margin-bottom: 2px;">🧠 Model Architecture &amp; Features</p>
+              <p style="font-size: 11.5px; color: var(--ink-500); margin: 0;" id="modelInfo">—</p>
             </div>
 
             <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
               <a href="grouping.html" class="btn btn-primary btn-sm">👨‍🌾 Find Farmer Groups</a>
               <a href="negotiation.html" class="btn btn-outline btn-sm">🤖 Start AI Negotiation</a>
+              <button type="button" class="btn btn-outline btn-sm" id="modifyForecastBtn">✏️ Modify Inputs</button>
             </div>
           </div>
         </div>
@@ -280,6 +325,36 @@
   <script src="script.js"></script>
   <script>
     let chartInstance = null;
+
+    // Agricultural Season derivation based on regional calendar
+    function deriveSeason(m) {
+      const month = parseInt(m, 10);
+      if (month >= 6 && month <= 10) return "kharif";
+      if (month === 4 || month === 5) return "zaid";
+      return "rabi"; // 11, 12, 1, 2, 3
+    }
+
+    function getSeasonInfo(season) {
+      switch (season) {
+        case "kharif":
+          return { name: "Kharif", label: "Monsoon / Autumn" };
+        case "rabi":
+          return { name: "Rabi", label: "Winter / Spring" };
+        case "zaid":
+          return { name: "Zaid", label: "Summer" };
+        default:
+          return { name: season, label: "" };
+      }
+    }
+
+    // Format currency in Indian numbering (e.g., ₹1,18,200)
+    function formatINR(val, decimals = 0) {
+      if (val === null || val === undefined || isNaN(val)) return "—";
+      return "₹" + Number(val).toLocaleString("en-IN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       if (!isLoggedIn()) {
@@ -345,22 +420,85 @@
           "Koyambedu (Chennai APMC)",
           "Madurai Mandi",
           "Coimbatore APMC"
+        ],
+        "bihar": [
+          "Patna Mandi",
+          "Muzaffarpur APMC",
+          "Bhagalpur Market"
         ]
       };
 
       const stateSelect = document.getElementById("state");
       const marketSelect = document.getElementById("market");
+      const monthSelect = document.getElementById("harvestMonth");
+      const seasonNameEl = document.getElementById("derivedSeasonName");
 
+      // Auto-set current month as sensible default if unset
+      const currentMonth = new Date().getMonth() + 1;
+      if (!monthSelect.value) {
+        monthSelect.value = String(currentMonth);
+      }
+
+      function updateSeasonDisplay() {
+        const m = parseInt(monthSelect.value || currentMonth, 10);
+        const s = deriveSeason(m);
+        const sInfo = getSeasonInfo(s);
+        if (seasonNameEl) {
+          seasonNameEl.textContent = `${sInfo.name} (${sInfo.label})`;
+        }
+      }
+
+      monthSelect.addEventListener("change", updateSeasonDisplay);
+      updateSeasonDisplay();
+
+      const stateHint = document.getElementById("stateHint");
       stateSelect.addEventListener("change", () => {
         const chosenState = stateSelect.value;
         const availableMarkets = stateMarkets[chosenState] || [];
         marketSelect.innerHTML = `<option value="">Select nearest market / mandi</option>` +
           availableMarkets.map(m => `<option value="${m}">${m}</option>`).join("");
+
+        if (stateHint) {
+          if (["telangana", "andhra pradesh", "tamil nadu"].includes(chosenState)) {
+            const formatted = chosenState.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+            stateHint.innerHTML = `ℹ️ <strong>Upcoming Region:</strong> Authentic market data for ${formatted} is currently in ingestion. Model predictions are active for the 8 covered prototype states.`;
+          } else {
+            stateHint.textContent = "State determines regional APMC mandi distribution.";
+          }
+        }
       });
 
-      const form     = document.getElementById("predForm");
-      const alertBox = document.getElementById("alertBox");
-      const btn      = document.getElementById("predictBtn");
+      const form      = document.getElementById("predForm");
+      const alertBox  = document.getElementById("alertBox");
+      const btn       = document.getElementById("predictBtn");
+      const resetBtn  = document.getElementById("resetBtn");
+      const modifyBtn = document.getElementById("modifyForecastBtn");
+
+      if (modifyBtn) {
+        modifyBtn.addEventListener("click", () => {
+          form.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("cropType").focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          form.reset();
+          monthSelect.value = String(currentMonth);
+          updateSeasonDisplay();
+          hideAlert(alertBox);
+          if (chartInstance) {
+            chartInstance.destroy();
+            chartInstance = null;
+          }
+          const emptyState = document.getElementById("chartEmptyState");
+          if (emptyState) emptyState.style.display = "none";
+          const canvasContainer = document.getElementById("chartCanvasContainer");
+          if (canvasContainer) canvasContainer.style.display = "block";
+          document.getElementById("resultCard").hidden = true;
+          document.getElementById("resultPlaceholder").hidden = false;
+        });
+      }
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -368,112 +506,397 @@
 
         const cropType     = document.getElementById("cropType").value;
         const state        = document.getElementById("state").value;
-        const season       = document.getElementById("season").value;
         const harvestMonth = parseInt(document.getElementById("harvestMonth").value, 10);
-        const quantityKg   = parseFloat(document.getElementById("quantityKg").value);
+        const rawQty       = document.getElementById("quantityKg").value.trim();
         const market       = document.getElementById("market").value;
 
-        if (!cropType || !state || !season || isNaN(harvestMonth) || isNaN(quantityKg) || quantityKg <= 0) {
-          showAlert(alertBox, "Please fill in all required fields marked with *.", "error");
+        // Validation
+        if (!cropType || !state || isNaN(harvestMonth)) {
+          showAlert(alertBox, "Please select both Crop Type and State (required fields marked with *).", "error");
           return;
         }
+
+        const quantityKg = rawQty !== "" ? parseFloat(rawQty) : null;
+        if (rawQty !== "" && (isNaN(quantityKg) || quantityKg <= 0)) {
+          showAlert(alertBox, "Harvest Volume must be a positive number of kilograms, or left empty.", "error");
+          return;
+        }
+
+        const season = deriveSeason(harvestMonth);
 
         setLoading(btn, true, "Running AI Prediction...");
 
         try {
-          let data;
-          try {
-            data = await apiFetch("/prediction", {
-              method: "POST",
-              body: JSON.stringify({ cropType, state, season, harvestMonth, quantityKg, market })
-            });
-          } catch (backendErr) {
-            // Direct ML fallback only when strictly local dev
-            if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") {
-              const mlResp = await fetch("http://localhost:5001/predict", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ crop: cropType, state, season, harvestMonth, quantity_kg: quantityKg })
-              });
-              if (!mlResp.ok) throw backendErr;
-              data = await mlResp.json();
-            } else {
-              throw backendErr;
-            }
+          // Route through the Node backend. Use /prediction when authenticated, /prediction/estimate for public demos
+          const endpoint = isLoggedIn() ? "/prediction" : "/prediction/estimate";
+          const payload = {
+            cropType,
+            state,
+            season,
+            harvestMonth,
+            market: market || undefined
+          };
+          if (quantityKg !== null) {
+            payload.quantityKg = quantityKg;
           }
 
-          displayResult(data, quantityKg);
-          showAlert(alertBox, "Prediction calculated successfully!", "success");
+          const data = await apiFetch(endpoint, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+
+          displayResult(data, quantityKg, { cropType, state, season, harvestMonth, market });
+          showAlert(alertBox, "✅ AI Market price forecast calculated successfully!", "success");
+
+          // Scroll smoothly to results card on mobile
+          if (window.innerWidth <= 768) {
+            document.getElementById("resultWrap").scrollIntoView({ behavior: "smooth" });
+          }
         } catch (err) {
-          showAlert(alertBox, err.message || "Prediction failed. Ensure the ML service is running.", "error");
+          console.error("Prediction request failed:", err);
+
+          // Hide previous result card to never show misleading numbers
+          document.getElementById("resultCard").hidden = true;
+          document.getElementById("resultPlaceholder").hidden = false;
+
+          if (err.status === 422) {
+            renderCoverageNotice(alertBox, err.data || { error: err.message });
+          } else if (err.status === 503 || err.data?.mlServiceDown) {
+            const message = "⚠️ Machine Learning prediction service is currently unavailable. Please start the Python service (`python app.py` on port 5001) and try again.";
+            renderErrorWithRetry(alertBox, message, () => form.dispatchEvent(new Event("submit")));
+          } else {
+            const message = err.message || "Prediction failed. Ensure the backend and ML service are running.";
+            renderErrorWithRetry(alertBox, message, () => form.dispatchEvent(new Event("submit")));
+          }
         } finally {
           setLoading(btn, false, "🤖 Run AI Price Forecast");
         }
       });
     });
 
-    function displayResult(d, qty) {
+    function renderCoverageNotice(container, errData) {
+      const errMsg = errData.error || "The selected commodity or state is not supported by the current model.";
+      const field = errData.field || "region";
+      const supported = (errData.supported_values || []).map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(", ");
+
+      container.className = "alert alert-warning";
+      container.hidden = false;
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px;">
+            <span>📍</span> Regional &amp; Commodity Coverage Notice
+          </div>
+          <div style="font-size:13.5px; line-height:1.5;">${errMsg}</div>
+          ${supported ? `<div style="font-size:12.5px; color:var(--ink-700); margin-top:2px;"><strong>Currently Supported ${field === "crop" ? "Crops" : (field === "season" ? "Seasons" : "States")}:</strong> ${supported}</div>` : ""}
+          <div style="font-size:12px; color:var(--ink-500); margin-top:4px; padding-top:6px; border-top:1px dashed var(--ink-200);">
+            💡 <em>AgriUnity does not generate synthetic or arbitrary estimates for unindexed regions. To view an active AI market forecast, please select a covered state (e.g. <strong>Karnataka</strong> or <strong>Maharashtra</strong>).</em>
+          </div>
+        </div>
+      `;
+      container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderErrorWithRetry(container, message, retryFn) {
+      container.className = "alert alert-error";
+      container.hidden = false;
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div>${message}</div>
+          <div>
+            <button type="button" class="btn btn-sm btn-outline" id="alertRetryBtn" style="background:#fff; font-size:12px; padding:4px 12px;">
+              🔄 Retry Forecast
+            </button>
+          </div>
+        </div>
+      `;
+      const retryBtn = document.getElementById("alertRetryBtn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          container.hidden = true;
+          retryFn();
+        });
+      }
+    }
+
+    function displayResult(d, userQty, inputs) {
       document.getElementById("resultPlaceholder").hidden = true;
       document.getElementById("resultCard").hidden        = false;
 
-      const pKg  = d.predicted_price_per_kg || (d.predicted_price_per_quintal ? d.predicted_price_per_quintal / 100 : 0);
-      const pQtl = d.predicted_price_per_quintal || pKg * 100;
-      const rev  = d.estimated_revenue || Math.round(pKg * qty);
+      const pQtl = d.predicted_price_per_quintal || (d.predicted_price_per_kg ? d.predicted_price_per_kg * 100 : 0);
+      const pKg  = d.predicted_price_per_kg || (pQtl / 100);
 
-      document.getElementById("priceKg").textContent = pKg.toFixed(2);
-      document.getElementById("priceQtl").textContent = Math.round(pQtl).toLocaleString();
-      document.getElementById("revenue").textContent = "₹" + Number(rev).toLocaleString();
-      document.getElementById("revenueQty").textContent = `for ${Number(qty).toLocaleString()} kg`;
+      document.getElementById("priceKg").textContent  = formatINR(pKg, 2);
+      document.getElementById("priceQtl").textContent = formatINR(Math.round(pQtl), 0);
 
+      const hasVolume = userQty !== null && userQty > 0;
+      const revEl = document.getElementById("revenue");
+      const revQtyEl = document.getElementById("revenueQty");
+      const revNoteEl = document.getElementById("revenueNote");
+
+      if (hasVolume) {
+        const grossRev = Math.round((userQty / 100) * pQtl);
+        const quintals = (userQty / 100).toFixed(1);
+        revEl.textContent = formatINR(grossRev, 0);
+        revQtyEl.textContent = `for ${Number(userQty).toLocaleString("en-IN")} kg (~${quintals} qtl)`;
+        revNoteEl.textContent = "Estimated gross revenue = predicted unit rate × harvest volume. Excludes transport, handling, and APMC market fees.";
+      } else {
+        revEl.textContent = "—";
+        revQtyEl.textContent = "Enter volume in form";
+        revNoteEl.textContent = "💡 Harvest volume omitted. Enter expected kilograms in the form to estimate gross revenue.";
+      }
+
+      // Farmer recommendation & insight
+      const cropName = inputs.cropType ? inputs.cropType.charAt(0).toUpperCase() + inputs.cropType.slice(1) : d.crop;
+      const stateName = inputs.state ? inputs.state.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : d.state;
+      const recEl = document.getElementById("farmerRecommendation");
+      
+      let recText = `Expected modal APMC realization for <strong>${cropName}</strong> in <strong>${stateName}</strong> is <strong>${formatINR(pKg, 2)} / kg</strong> (₹${formatINR(pQtl, 0)} / quintal). `;
+      if (inputs.market) {
+        recText += `Target trading hub: <strong>${inputs.market}</strong>. `;
+      }
+      recText += `Before dispatching produce, compare spot arrival volumes at your nearest APMC mandi. To protect margins against intermediaries, consider pooling your harvest with an AgriUnity <strong>Farmer Group</strong> or initiating an <strong>AI-assisted negotiation</strong> with verified wholesale buyers.`;
+      
+      recEl.innerHTML = recText;
+
+      const monthNamesFull = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const mName = monthNamesFull[inputs.harvestMonth - 1] || inputs.season;
+      const seasonTitle = inputs.season ? (inputs.season.charAt(0).toUpperCase() + inputs.season.slice(1)) : "Kharif";
       document.getElementById("modelInfo").textContent =
-        `Model: ${d.model || "Random Forest (scikit-learn)"} | Features: crop, state, season, harvest month. AGMARKNET historical training distribution.`;
+        `Architecture: Random Forest Regressor | Target Horizon: ${seasonTitle} (${mName}) | Features: Crop, State, Season, Month | Prototype training baseline: 8-state APMC distributions.`;
 
-      const trend = d.seven_day_trend || generateTrend(pKg);
-      renderChart(trend, pKg);
+      renderChart(d, pQtl, pKg, inputs);
     }
 
-    function generateTrend(base) {
-      const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-      const factors = [0.97, 0.985, 1.0, 1.015, 1.01, 1.025, 1.02];
-      return days.map((d, i) => ({ day: d, price: +(base * factors[i]).toFixed(2) }));
-    }
+    function renderChart(d, pQtl, pKg, inputs) {
+      const canvasContainer = document.getElementById("chartCanvasContainer");
+      const emptyState      = document.getElementById("chartEmptyState");
+      const metaBar         = document.getElementById("chartMetaBar");
+      const scopeText       = document.getElementById("chartScopeText");
+      const dateRangeText   = document.getElementById("chartDateRangeText");
+      const badge           = document.getElementById("chartBadge");
+      const note            = document.getElementById("chartCredibilityNote");
 
-    function renderChart(trend, base) {
-      const ctx = document.getElementById("priceChart").getContext("2d");
-      if (chartInstance) chartInstance.destroy();
+      // Properly destroy previous Chart.js instance to prevent memory leaks and stacked canvases
+      if (chartInstance) {
+        chartInstance.destroy();
+        chartInstance = null;
+      }
 
-      const labels = trend.map(t => t.day || t.date || "");
-      const data   = trend.map(t => t.price || t.predicted_price || t);
+      const histData = d && d.historical_data;
+      const hasHistory = histData && histData.available && Array.isArray(histData.observations) && histData.observations.length > 0;
+
+      if (!hasHistory) {
+        // Render clean responsive empty state inside the existing chart card
+        if (canvasContainer) canvasContainer.style.display = "none";
+        if (emptyState) emptyState.style.display = "flex";
+        if (metaBar) metaBar.style.display = "none";
+
+        if (badge) {
+          badge.textContent = "Estimate Only";
+          badge.style.background = "#f1f5f9";
+          badge.style.color = "#475569";
+          badge.style.borderColor = "#cbd5e1";
+        }
+
+        const emptyTitle = document.getElementById("chartEmptyTitle");
+        const emptyReason = document.getElementById("chartEmptyReason");
+        if (emptyTitle) {
+          emptyTitle.textContent = histData?.message || "Historical mandi-price data is unavailable for this selection. The model estimate is still available.";
+        }
+        if (emptyReason) {
+          emptyReason.textContent = histData?.reason || "No matching transaction records found for this crop and market in the prototype reference dataset.";
+        }
+        if (note) {
+          note.innerHTML = `ℹ️ <strong>Model Estimate Only:</strong> Historical mandi observations are unavailable for this selection. The Random Forest modal prediction (<strong>₹${formatINR(pKg, 2)} / kg</strong> · ₹${formatINR(pQtl, 0)} / quintal) remains fully active based on regional training distributions.`;
+        }
+        window.chartInstance = null;
+        return;
+      }
+
+      // History available - render Chart.js with historical observations vs model estimate
+      if (canvasContainer) canvasContainer.style.display = "block";
+      if (emptyState) emptyState.style.display = "none";
+      if (metaBar) metaBar.style.display = "flex";
+
+      if (badge) {
+        badge.textContent = "Prototype Benchmark";
+        badge.style.background = "var(--green-100)";
+        badge.style.color = "var(--green-800)";
+        badge.style.borderColor = "var(--green-200)";
+      }
+
+      if (scopeText) {
+        scopeText.textContent = `Scope: ${histData.scope || "Regional APMC Mandis"}`;
+      }
+      if (dateRangeText) {
+        dateRangeText.textContent = `Market Trends (${histData.observations.length} Observations)`;
+      }
+
+      const canvas = document.getElementById("priceChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const obs = histData.observations;
+
+      const labels = obs.map((o, i) => {
+        const parts = (o.date || "").split("-");
+        if (parts.length === 3) {
+          const mIdx = parseInt(parts[1], 10) - 1;
+          return `${parseInt(parts[2], 10)} ${monthNames[mIdx] || parts[1]}`;
+        }
+        return `Day ${i + 1}`;
+      });
+
+      const histPrices = obs.map(o => Math.round(o.modal_price));
+      const rfPrice = Math.round(pQtl);
+
+      // Calculate restrained vertical axis boundaries without distorting the scale
+      const allVals = [...histPrices, rfPrice];
+      const minVal = Math.min(...allVals);
+      const maxVal = Math.max(...allVals);
+      const spread = maxVal - minVal;
+      const padding = Math.max(spread * 0.25, (rfPrice || 2000) * 0.05);
+      const yMin = Math.max(0, Math.floor((minVal - padding) / 50) * 50);
+      const yMax = Math.ceil((maxVal + padding) / 50) * 50;
 
       chartInstance = new Chart(ctx, {
         type: "line",
         data: {
           labels,
-          datasets: [{
-            label: "₹/kg",
-            data,
-            borderColor: "#16a34a",
-            backgroundColor: "rgba(34, 197, 94, 0.12)",
-            tension: 0.35,
-            fill: true,
-            pointBackgroundColor: "#15803d",
-            pointRadius: 4
-          }]
+          datasets: [
+            {
+              label: "Historical Mandi Price",
+              data: histPrices,
+              borderColor: "#16a34a",
+              borderWidth: 2.2,
+              backgroundColor: "rgba(22, 163, 74, 0.08)",
+              tension: 0.15,
+              fill: false,
+              pointBackgroundColor: "#15803d",
+              pointBorderColor: "#ffffff",
+              pointBorderWidth: 1.5,
+              pointRadius: 3.5,
+              pointHoverRadius: 5.5,
+              pointHoverBackgroundColor: "#166534"
+            },
+            {
+              label: "Random Forest Modal-Price Estimate",
+              data: labels.map(() => rfPrice),
+              borderColor: "#0284c7",
+              borderWidth: 2,
+              borderDash: [6, 4],
+              fill: false,
+              tension: 0,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              pointHoverBackgroundColor: "#0369a1"
+            }
+          ]
         },
         options: {
           responsive: true,
-          plugins: { legend: { display: false } },
+          maintainAspectRatio: false,
+          animation: {
+            duration: 500,
+            easing: "easeOutQuart"
+          },
+          interaction: {
+            mode: "index",
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: "top",
+              align: "end",
+              labels: {
+                boxWidth: 12,
+                boxHeight: 12,
+                usePointStyle: false,
+                color: "#475569",
+                font: { size: 10.5, weight: "600" },
+                padding: 10
+              }
+            },
+            tooltip: {
+              backgroundColor: "#0f172a",
+              titleColor: "#ffffff",
+              titleFont: { size: 12, weight: "600" },
+              bodyColor: "#e2e8f0",
+              bodyFont: { size: 11.5 },
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  return `Trading Day: ${labels[idx] || (idx + 1)}`;
+                },
+                label: (ctx) => {
+                  const val = Number(ctx.parsed.y);
+                  const kg = (val / 100).toFixed(2);
+                  if (ctx.datasetIndex === 0) {
+                    const arrivals = obs[ctx.dataIndex]?.arrivals_tonnes;
+                    let text = ` Mandi Price: ₹${kg}/kg (₹${val.toLocaleString("en-IN")}/quintal)`;
+                    if (arrivals) text += ` · Arrivals: ${arrivals}t`;
+                    return text;
+                  } else {
+                    return ` Model Forecast: ₹${kg}/kg (₹${val.toLocaleString("en-IN")}/quintal)`;
+                  }
+                }
+              }
+            }
+          },
           scales: {
             y: {
-              ticks: { callback: v => "₹" + v },
-              grid: { color: "rgba(0, 0, 0, 0.05)" }
+              suggestedMin: yMin,
+              suggestedMax: yMax,
+              ticks: {
+                callback: (v) => "₹" + Number(v).toLocaleString("en-IN"),
+                color: "#64748b",
+                font: { size: 11 },
+                maxTicksLimit: 6
+              },
+              grid: {
+                color: "rgba(0, 0, 0, 0.04)",
+                drawBorder: false
+              },
+              title: {
+                display: true,
+                text: "Price (₹/quintal)",
+                color: "#475569",
+                font: { size: 11.5, weight: "600" }
+              }
             },
             x: {
-              grid: { display: false }
+              ticks: {
+                color: "#64748b",
+                font: { size: 10.5 },
+                maxRotation: 0,
+                minRotation: 0,
+                autoSkip: true,
+                maxTicksLimit: 7
+              },
+              grid: {
+                display: false,
+                drawBorder: false
+              },
+              title: {
+                display: true,
+                text: "Recent Trading Days",
+                color: "#475569",
+                font: { size: 11, weight: "600" }
+              }
             }
           }
         }
       });
+      window.chartInstance = chartInstance;
+
+      if (note) {
+        const rfPerKg = (pQtl / 100).toFixed(2);
+        note.innerHTML = `ℹ️ <strong>Benchmark Reference Note:</strong> Plotted points represent recent modal rates from the prototype reference dataset. The dashed reference line displays the Random Forest model's estimated rate (<strong>₹${rfPerKg} / kg</strong> · ₹${formatINR(pQtl, 0)} / quintal).`;
+      }
     }
 
     async function loadMetrics() {
@@ -484,12 +907,12 @@
         if (rf.rmse) document.getElementById("metricRMSE").textContent = "₹" + Number(rf.rmse).toFixed(2);
         if (rf.r2)   document.getElementById("metricR2").textContent   = (Number(rf.r2) * 100).toFixed(1) + "%";
         document.getElementById("metricsNote").textContent =
-          `Evaluated on ${rf.test_samples || "chronological split"} test samples across historical mandi commodity records.`;
+          `Evaluated on ${Number(rf.test_samples || 19032).toLocaleString("en-IN")} test samples across ${Number(rf.train_samples ? rf.train_samples + (rf.test_samples||0) : 95160).toLocaleString("en-IN")} synthetic prototype mandi records (20% chronological split).`;
       } catch {
-        document.getElementById("metricMAE").textContent  = "₹248.50";
-        document.getElementById("metricRMSE").textContent = "₹312.20";
-        document.getElementById("metricR2").textContent   = "94.8%";
-        document.getElementById("metricsNote").textContent = "Benchmark scores from AGMARKNET chronological validation split.";
+        document.getElementById("metricMAE").textContent  = "₹325.93";
+        document.getElementById("metricRMSE").textContent = "₹462.56";
+        document.getElementById("metricR2").textContent   = "95.5%";
+        document.getElementById("metricsNote").textContent = "Benchmark scores from prototype dataset chronological validation split (19,032 test records).";
       }
     }
   </script>

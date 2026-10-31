@@ -43,10 +43,11 @@ def test_api():
         assert token is not None
 
     print("\n=== 4. Testing ML Price Prediction ===")
+    # 4a. Supported Region Prediction (Happy Path)
     pred_data = json.dumps({
         "cropType": "tomato",
-        "state": "telangana",
-        "market": "Warangal",
+        "state": "karnataka",
+        "market": "Yeshwanthpur (Bengaluru APMC)",
         "season": "kharif",
         "harvestMonth": 10,
         "quantityKg": 5000
@@ -57,13 +58,35 @@ def test_api():
     })
     with urllib.request.urlopen(req) as r:
         pred_res = json.loads(r.read())
-        print(f"Crop: {pred_res.get('crop')} | State: {pred_res.get('state')} | Quantity: {pred_res.get('quantity_kg')} kg")
+        print(f"Supported Prediction: Crop: {pred_res.get('crop')} | State: {pred_res.get('state')} | Quantity: {pred_res.get('quantity_kg')} kg")
         print(f"Predicted Price: Rs {pred_res.get('predicted_price_per_quintal')}/quintal (Rs {pred_res.get('predicted_price_per_kg')}/kg)")
         print(f"Estimated Revenue: Rs {pred_res.get('estimated_revenue'):,}")
         print(f"7-Day Trend: {pred_res.get('seven_day_trend')}")
         print(f"Model: {pred_res.get('model')}")
         print(f"Saved Crop Record ID: {pred_res.get('cropId')}")
         assert pred_res.get("predicted_price_per_kg") > 0
+
+    # 4b. Unsupported Region Rejection (Phase 1 Fix: HTTP 422)
+    unsupported_data = json.dumps({
+        "cropType": "tomato",
+        "state": "telangana",
+        "season": "kharif",
+        "harvestMonth": 10,
+        "quantityKg": 5000
+    }).encode()
+    req_unsup = urllib.request.Request("http://localhost:3001/api/prediction", data=unsupported_data, headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}"
+    })
+    try:
+        with urllib.request.urlopen(req_unsup) as r:
+            assert False, "Should have received HTTP 422 for unsupported Telangana"
+    except urllib.error.HTTPError as e:
+        print(f"Unsupported State Validation: HTTP {e.code} correctly returned for Telangana")
+        assert e.code == 422
+        err_body = json.loads(e.read())
+        print(f"Coverage Notice: {err_body.get('error')[:90]}...")
+        assert err_body.get("field") == "state"
 
     print("\n=== 5. Testing Farmer Groups Listing & Creation ===")
     req = urllib.request.Request("http://localhost:3001/api/groups", headers={"Authorization": f"Bearer {token}"})

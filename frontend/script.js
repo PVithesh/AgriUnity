@@ -67,16 +67,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const toggle = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   if (toggle && navLinks) {
-    toggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    toggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
     document.addEventListener("click", (e) => {
-      if (!toggle.contains(e.target) && !navLinks.contains(e.target)) navLinks.classList.remove("open");
+      if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) {
+        navLinks.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
     });
   }
 
   // Active nav link
-  const currentPage = window.location.pathname.split("/").pop();
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".nav-links a:not(.btn)").forEach(link => {
-    if (link.getAttribute("href") === currentPage) link.classList.add("active");
+    const href = link.getAttribute("href");
+    if (href === currentPage || ((currentPage === "index.html" || currentPage === "") && href === "index.html")) {
+      link.classList.add("active");
+    }
   });
 
   // User badge / logout in nav (immediate from cache, then sync from server)
@@ -118,11 +133,12 @@ function updateNavAuth() {
       if (userNameEl) {
         userNameEl.textContent = `${displayName} (${roleLabel})`;
       }
+      userBadge.setAttribute("title", `${displayName} (${roleLabel})`);
     }
 
     if (dashBtn) {
       dashBtn.hidden = false;
-      dashBtn.textContent = isBuyer ? "Buyer Dashboard" : "Farmer Dashboard";
+      dashBtn.innerHTML = `<span class="nav-dash-role">${roleLabel} </span>Dashboard`;
     }
 
     if (logoutBtn) {
