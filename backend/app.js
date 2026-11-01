@@ -13,6 +13,9 @@ const cropRoutes        = require("./routes/crops");
 
 const app = express();
 
+// Trust first proxy hop (Render edge reverse proxy / load balancer)
+app.set("trust proxy", 1);
+
 // Middleware
 app.use(cors({ origin: "*", credentials: true }));
 app.use(express.json());

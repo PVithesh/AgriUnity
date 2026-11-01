@@ -48,6 +48,7 @@
 - **Runtime Environment:** Node.js (`>= 18.0.0`, tested up to `v24.x`).
 - **Web Framework:** Express.js (`v4.18.2`).
 - **Middleware:**
+  - `trust proxy: 1`: Single-hop reverse proxy trust configuration in `backend/app.js` for Render edge load balancers, ensuring accurate client IP resolution and preventing `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` in `express-rate-limit`.
   - `cors` (`^2.8.5`): Cross-Origin Resource Sharing.
   - `morgan` (`^1.10.0`): HTTP request logging.
   - `express-rate-limit` (`^7.1.5`): API rate limiting (200 requests / 15 minutes).
@@ -266,6 +267,11 @@ AgriUnity prototype/
   - **Contextual Tooltips & Recommendations**: Refined Chart.js tooltips to lead with `₹.../kg (₹.../quintal)` on every observation and model forecast. Formatted horizon badges to clean month names (`Kharif (July)` instead of raw month numbers).
   - **Subtle Prototype Demonstration Advisory**: Redesigned `.disclaimer-badge` from an intrusive amber warning into a clean, slate-toned (`#f8fafc`, `#64748b`) demonstration note: *"ℹ️ Prototype Demonstration Model: Price forecasts and market trends reflect synthetic sample distributions across 8 states."*
   - **Integrity**: Retained all underlying dataset rows, prediction calculations, ML endpoints, and element IDs completely intact without altering any business logic.
+- **Express Reverse Proxy Trust Configuration (`app.set("trust proxy", 1)`)**:
+  - Configured `app.set("trust proxy", 1)` in `backend/app.js` immediately after `const app = express()` and before mounting middleware and `express-rate-limit`.
+  - Resolves `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR` validation warnings in Render deployment logs caused by Render's TLS-terminating reverse proxy injecting `X-Forwarded-For` headers.
+  - Secures client IP evaluation (`req.ip`) by trusting exactly 1 upstream proxy hop (Render's edge load balancer). Prevents client-side IP spoofing (unlike `trust proxy: true`) and ensures each client has an independent 200 req / 15 min rate limit bucket.
+  - Verified through automated tests: confirmed zero proxy warnings, verified distinct IP rate limit isolation, verified HTTP 429 enforcement upon request #201, and verified all 241 existing regression assertions pass cleanly.
 
 ---
 
